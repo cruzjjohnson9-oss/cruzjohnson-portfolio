@@ -1,0 +1,116 @@
+{
+  "slug": "session-goal-imagery",
+  "kind": "session-outline",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "date": "2026-09-30",
+    "format": "free live webinar on Zoom for a coaching school's alumni",
+    "time": {
+      "start": "10:00",
+      "timezone": "America/Denver",
+      "plannedMinutes": {
+        "value": 60,
+        "tag": "VERIFIED",
+        "asOf": "2026-09-30",
+        "basis": "booked as a one-hour session"
+      }
+    },
+    "sessionTitleAsFound": "Agentic AI for Coaches and Consultants",
+    "outline": {
+      "tag": "VERIFIED",
+      "asOf": "2026-09-30",
+      "basis": "the deck prepared for the session (section dividers); Academy briefing P2 for context. What was said on the day is not recorded.",
+      "items": [
+        {
+          "order": 1,
+          "workingLabel": "Where a coach's time goes",
+          "source": "deck"
+        },
+        {
+          "order": 2,
+          "workingLabel": "The AI tools, and where a system gets built",
+          "source": "deck"
+        },
+        {
+          "order": 3,
+          "workingLabel": "Confidentiality",
+          "source": "deck"
+        },
+        {
+          "order": 4,
+          "workingLabel": "Six systems",
+          "source": "deck",
+          "systems": [
+            {
+              "id": "post-call-flow",
+              "workingLabel": "Post-call flow"
+            },
+            {
+              "id": "pre-session-prep",
+              "workingLabel": "Pre-session prep"
+            },
+            {
+              "id": "onboarding",
+              "workingLabel": "Onboarding"
+            },
+            {
+              "id": "resources",
+              "workingLabel": "Resource recommendations"
+            },
+            {
+              "id": "testimonial-capture",
+              "workingLabel": "Testimonial capture",
+              "newSinceJuly": true
+            },
+            {
+              "id": "client-profile",
+              "workingLabel": "A living client profile"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "workingLabel": "How to start",
+          "source": "deck"
+        },
+        {
+          "order": 6,
+          "workingLabel": "An offer, then questions",
+          "source": "deck"
+        }
+      ],
+      "changeFromJuly": "One system added (testimonial capture), five to six."
+    },
+    "onTheDay": [
+      {
+        "event": "the video call dropped everyone at the start",
+        "tag": "CLAIMED",
+        "basis": "Cruz, Sep 30"
+      }
+    ],
+    "outcome": null,
+    "outcomeNote": "No outcome on record to show.",
+    "rules": [
+      "No headcounts of any kind: no sign-up or turnout numbers.",
+      "No recording, attendee names or faces."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "How did a cold email become a booked room, and what did you change from July?"
+      },
+      {
+        "field": "onTheDay",
+        "value": null,
+        "question": "What happened when the call dropped, and what came of the session?"
+      }
+    ]
+  },
+  "sources": [
+    "The slide deck prepared for the Sep 30 session (section dividers only)",
+    "Academy briefing, section P2",
+    "Checked company list, Oct 8, 2026 (date and time)"
+  ]
+}

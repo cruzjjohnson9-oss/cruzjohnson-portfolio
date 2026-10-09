@@ -1,0 +1,164 @@
+{
+  "slug": "coaching-company",
+  "kind": "module-diagram",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "base": "A copy of the first coaching platform's code, extended for a company with associate coaches.",
+    "inheritedFromFirstPlatform": [
+      {
+        "id": "coach-dashboard",
+        "workingLabel": "Coach dashboard"
+      },
+      {
+        "id": "client-portal",
+        "workingLabel": "Client portal"
+      },
+      {
+        "id": "assistant",
+        "workingLabel": "AI assistant for the coach"
+      },
+      {
+        "id": "post-call-recap",
+        "workingLabel": "Recap after each recorded call"
+      },
+      {
+        "id": "intake",
+        "workingLabel": "Intake and onboarding"
+      },
+      {
+        "id": "pre-session-brief",
+        "workingLabel": "Pre-session brief"
+      },
+      {
+        "id": "digests",
+        "workingLabel": "Morning digest and evening wrap-up"
+      },
+      {
+        "id": "followups",
+        "workingLabel": "Session follow-ups"
+      },
+      {
+        "id": "resources",
+        "workingLabel": "Resource recommendations"
+      },
+      {
+        "id": "client-memory",
+        "workingLabel": "Client memory profiles"
+      },
+      {
+        "id": "credential-hours",
+        "workingLabel": "Credential hours log"
+      }
+    ],
+    "newForThisClient": [
+      {
+        "id": "crm-pipeline",
+        "workingLabel": "Client CRM and pipeline"
+      },
+      {
+        "id": "associate-network",
+        "workingLabel": "Associate coach network"
+      },
+      {
+        "id": "bookkeeper",
+        "workingLabel": "AI bookkeeper",
+        "builderNote": "Bank and card statements in, a profit and loss report out."
+      },
+      {
+        "id": "coach-log",
+        "workingLabel": "Coach Log"
+      },
+      {
+        "id": "hours-backfill",
+        "workingLabel": "Credential hours back-fill"
+      },
+      {
+        "id": "roi-report",
+        "workingLabel": "Monthly ROI report"
+      }
+    ],
+    "alsoNewPerCodeListing": [
+      {
+        "id": "discovery-call-guide",
+        "workingLabel": "Discovery-call guide"
+      },
+      {
+        "id": "research-digest",
+        "workingLabel": "Research digest"
+      },
+      {
+        "id": "re-engagement",
+        "workingLabel": "Re-engagement messages"
+      },
+      {
+        "id": "adoption-nudge",
+        "workingLabel": "Twice-weekly adoption nudge to Cruz as the operator"
+      },
+      {
+        "id": "scheduling-connection",
+        "workingLabel": "Scheduling system connection"
+      },
+      {
+        "id": "file-storage-connection",
+        "workingLabel": "Cloud file storage connection"
+      }
+    ],
+    "removedFromBase": [
+      {
+        "id": "client-chatbot",
+        "workingLabel": "Chatbot in the client portal"
+      },
+      {
+        "id": "personality-assessment",
+        "workingLabel": "Personality assessment flow"
+      },
+      {
+        "id": "referral-request",
+        "workingLabel": "Referral request at program end"
+      }
+    ],
+    "moduleBasis": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08",
+      "basis": "the checked company list for the new modules; the code's module folder (names only) for the cross-check lists"
+    },
+    "engagement": {
+      "start": "2026-05-04",
+      "end": "2026-07-14"
+    },
+    "liveBar": {
+      "goLive": "2026-06-16",
+      "cancelled": "2026-07-14",
+      "days": {
+        "value": 28,
+        "tag": "VERIFIED",
+        "asOf": "2026-07-14",
+        "basis": "go-live and cancellation emails"
+      },
+      "builderNote": "Four weeks live. Draw it as a short bar after a longer build bar."
+    },
+    "rules": [
+      "Never name the company or its owner, never quote them, no screenshots, no video.",
+      "No size figures of any kind for this client (people, clients, sessions, lines or commits).",
+      "Grace only: the site never says why they cancelled in their words."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "What did you add on top of the first platform, and which part got used?"
+      },
+      {
+        "field": "lesson",
+        "value": null,
+        "question": "Why did it end four weeks after going live, in your words today?"
+      }
+    ]
+  },
+  "sources": [
+    "Checked company list, Oct 8, 2026 (what was built, dates, the live window)",
+    "The project's code module folder compared with the first platform's (module names only)",
+    "Portfolio plan, Oct 8, 2026"
+  ]
+}

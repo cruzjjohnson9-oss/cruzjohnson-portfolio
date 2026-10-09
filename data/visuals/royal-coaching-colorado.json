@@ -1,0 +1,312 @@
+{
+  "slug": "royal-coaching-colorado",
+  "kind": "schedule-dial",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "timezone": "America/Denver",
+    "schedule": {
+      "tag": "VERIFIED",
+      "asOf": "2026-07-21",
+      "basis": "the scheduler in the platform's start script at its last commit, Jul 21, 2026",
+      "builderNote": "Draw a 24-hour dial. Daily jobs are ticks at their time; hourly jobs repeat every hour at their minute; the event marker sits off the dial because it fires whenever a recorded call ends.",
+      "jobs": [
+        {
+          "id": "morning-digest",
+          "workingLabel": "Morning digest for the coach",
+          "repeat": "daily",
+          "times": [
+            "08:00"
+          ]
+        },
+        {
+          "id": "followups",
+          "workingLabel": "Follow-up check for sessions from two days earlier",
+          "repeat": "daily",
+          "times": [
+            "09:10"
+          ],
+          "builderNote": "Ran every other day until Jul 21, 2026 (see scheduleHistory)."
+        },
+        {
+          "id": "evening-wrapup",
+          "workingLabel": "Evening wrap-up for the coach",
+          "repeat": "daily",
+          "times": [
+            "18:00"
+          ]
+        },
+        {
+          "id": "recording-sync",
+          "workingLabel": "Nightly sync of call recordings",
+          "repeat": "daily",
+          "times": [
+            "21:00"
+          ],
+          "builderNote": "A backup for recordings the webhook missed."
+        },
+        {
+          "id": "job-runner",
+          "workingLabel": "Runner for queued jobs",
+          "repeat": "hourly",
+          "minute": 0
+        },
+        {
+          "id": "memory-pass",
+          "workingLabel": "Client memory pass",
+          "repeat": "hourly",
+          "minute": 15,
+          "builderNote": "Does nothing unless a setting turns it on; the code ships it off."
+        }
+      ],
+      "events": [
+        {
+          "id": "post-call-recap",
+          "workingLabel": "Recap after each recorded call",
+          "trigger": "a recorded call finishes (video-platform webhook)"
+        }
+      ]
+    },
+    "scheduleHistory": {
+      "tag": "VERIFIED",
+      "asOf": "2026-07-21",
+      "basis": "git history of the start script (dates in Mountain Time)",
+      "changes": [
+        {
+          "date": "2026-04-03",
+          "change": "added",
+          "jobs": [
+            "morning digest 08:00",
+            "evening wrap-up 18:00"
+          ]
+        },
+        {
+          "date": "2026-04-03",
+          "change": "added",
+          "jobs": [
+            "hourly job runner",
+            "weekly re-engagement check, Mondays 07:50",
+            "monthly progress reports, 1st of the month 07:00"
+          ]
+        },
+        {
+          "date": "2026-04-06",
+          "change": "added",
+          "jobs": [
+            "daily re-engagement check 09:00",
+            "daily milestone check 09:05",
+            "follow-ups 09:10 every other day",
+            "weekly progress reports, Sundays 18:00"
+          ]
+        },
+        {
+          "date": "2026-05-09",
+          "change": "added then reverted a minute later",
+          "jobs": [
+            "fortnightly feedback check-in"
+          ]
+        },
+        {
+          "date": "2026-05-14",
+          "change": "added",
+          "jobs": [
+            "nightly recording sync 21:00"
+          ]
+        },
+        {
+          "date": "2026-05-27",
+          "change": "removed",
+          "jobs": [
+            "both re-engagement checks"
+          ]
+        },
+        {
+          "date": "2026-05-28",
+          "change": "removed",
+          "jobs": [
+            "daily milestone check"
+          ]
+        },
+        {
+          "date": "2026-06-02",
+          "change": "removed",
+          "jobs": [
+            "monthly and weekly progress reports"
+          ]
+        },
+        {
+          "date": "2026-06-03",
+          "change": "added",
+          "jobs": [
+            "hourly memory pass at :15 (off unless switched on)"
+          ]
+        },
+        {
+          "date": "2026-07-21",
+          "change": "fixed",
+          "jobs": [
+            "follow-ups now daily"
+          ],
+          "builderNote": "The every-other-day rule only fired on odd days of the month, so about half of all dates were skipped."
+        }
+      ],
+      "jobsAtPeak": {
+        "value": 10,
+        "tag": "VERIFIED",
+        "asOf": "2026-05-14",
+        "basis": "scheduled jobs in the start script after the May 14 change"
+      },
+      "jobsAtEnd": {
+        "value": 6,
+        "tag": "VERIFIED",
+        "asOf": "2026-07-21",
+        "basis": "scheduled jobs in the start script at the last commit"
+      }
+    },
+    "outage": {
+      "from": "2026-06-16",
+      "to": "2026-07-13",
+      "runsThatReportedSuccessButDidNothing": {
+        "value": 731,
+        "tag": "VERIFIED",
+        "asOf": "2026-07-13",
+        "basis": "briefing P3 and the credentials record, from the platform's run log at the time"
+      },
+      "sessionsWithoutARecap": {
+        "value": 8,
+        "tag": "VERIFIED",
+        "asOf": "2026-07-13",
+        "basis": "briefing P3 and the credentials record",
+        "approx": true
+      },
+      "cause": "Recorded calls stopped matching to clients after the video platform's webhook stopped carrying the meeting topic. Each unmatched transcript made the post-call step return early, so no recap went out, while the run was still logged as a success.",
+      "causeBasis": "the credentials record, the build notes and the Jul 21 code change that restored the matching",
+      "foundOn": {
+        "date": "2026-07-13",
+        "tag": "INFERRED",
+        "basis": "the outage window in the credentials record ends the day the build notes say the cause was found"
+      },
+      "codeFixDeployed": {
+        "date": "2026-07-21",
+        "tag": "VERIFIED",
+        "basis": "git history: call matching restored, the nightly sync runs the full post-call steps, follow-ups made daily"
+      },
+      "builderNote": "Draw the window as a band across the dates with the run count above it and the found and fixed markers after it. Never present it as a quick fix."
+    },
+    "referralWeb": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08",
+      "basis": "five written introduction emails sent by the coach, May 4 to Jun 16, 2026",
+      "builderNote": "Types only. No names, no companies. The center is this node. No intro links to another node on the site (docs/BUILD-SPEC.md). Introduction 1 is held back until Cruz answers Q15: show nothing about it on the site, not even its date, and keep the paying-client count hidden (showOnSite false). It still counts in the 5. Its type and outcome stay with the local session on the Mac, which adds them here only if Cruz says yes.",
+      "introductions": [
+        {
+          "order": 1,
+          "date": "2026-05-04",
+          "introducedType": null,
+          "outcome": null,
+          "linksToNode": null,
+          "showOnSite": false,
+          "decisionPending": "Q15: until Cruz answers, show nothing about this introduction, not even its date."
+        },
+        {
+          "order": 2,
+          "date": "2026-06-02",
+          "introducedType": "a leadership coach",
+          "outcome": "became a free pilot",
+          "linksToNode": "drawing-from-the-well"
+        },
+        {
+          "order": 3,
+          "date": "2026-06-02",
+          "introducedType": "a coach",
+          "outcome": "did not go ahead",
+          "linksToNode": null
+        },
+        {
+          "order": 4,
+          "date": "2026-06-09",
+          "introducedType": "a leadership development firm",
+          "outcome": "demo and proposal, then declined",
+          "linksToNode": null
+        },
+        {
+          "order": 5,
+          "date": "2026-06-16",
+          "introducedType": "the leader of a coaching federation AI learning group",
+          "outcome": "already in touch from Jun 15; the July 30 webinar followed",
+          "linksToNode": "session-icf-colorado"
+        }
+      ],
+      "counts": {
+        "introductions": {
+          "value": 5,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "the coach's introduction emails"
+        },
+        "becamePayingClients": {
+          "value": null,
+          "tag": null,
+          "asOf": "2026-10-08",
+          "basis": "Held back with the local session on the Mac until Cruz answers Q15.",
+          "showOnSite": false,
+          "decisionPending": "Q15"
+        }
+      }
+    },
+    "system": {
+      "firstCommit": "2026-04-02",
+      "lastCommit": "2026-07-21",
+      "suspended": {
+        "date": "2026-08-16",
+        "tag": "VERIFIED",
+        "basis": "Cruz's call; data kept"
+      },
+      "commits": {
+        "value": 245,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "git history of the platform"
+      },
+      "pythonLines": {
+        "value": 15880,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "line count of the Python files at the last commit"
+      },
+      "automatedTestFunctions": {
+        "value": 0,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "no test functions in the codebase; CI ran a linter and an AI reviewer, not tests"
+      }
+    },
+    "rules": [
+      "Never call this a paying client.",
+      "Never show any hours-saved figure.",
+      "No screenshots of the real dashboard (it shows the coach's clients)."
+    ],
+    "cruzSlots": [
+      {
+        "field": "outageInYourWords",
+        "value": null,
+        "question": "How did you find out about the outage, what did the logs say, and what did you change?"
+      },
+      {
+        "field": "dialCaption",
+        "value": null,
+        "question": "What does a normal day in this system look like, in your words?"
+      },
+      {
+        "field": "altText",
+        "value": null,
+        "question": "How would you describe the dial to someone who cannot see it?"
+      }
+    ]
+  },
+  "sources": [
+    "The platform's start script and its git history (scheduler jobs and times, Apr 3 to Jul 21, 2026)",
+    "Academy briefing, section P3, and the credentials record (outage window, run count, sessions without a recap)",
+    "Checked company list, Oct 8, 2026 (introduction dates and outcomes)"
+  ]
+}

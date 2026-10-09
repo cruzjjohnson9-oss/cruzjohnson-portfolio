@@ -1,0 +1,2362 @@
+{
+  "slug": "core-soccer-tech",
+  "kind": "workflow-graph",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "workflow": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08",
+      "namesAsFound": "No step name in the file carries a person, an email address or an account, so step names are kept exactly as saved.",
+      "basis": "The final saved export of the inquiry workflow (saved Feb 3, 2026). Only step names, step types, canvas positions and connections were read. No parameters, prompts, sheet ids, credentials or customer data.",
+      "counts": {
+        "nodes": {
+          "value": 34,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "counted in the final export"
+        },
+        "workingSteps": {
+          "value": 33,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "nodes that are not sticky notes"
+        },
+        "stickyNotes": {
+          "value": 1,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "counted in the final export"
+        },
+        "aiSteps": {
+          "value": 4,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "OpenAI steps in the final export"
+        },
+        "codeSteps": {
+          "value": 10,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "code steps in the final export"
+        },
+        "draftSteps": {
+          "value": 3,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "Outlook draft steps; the workflow has no send step"
+        }
+      },
+      "sendsEmail": false,
+      "sendsEmailNote": "Every path that answers a customer ends in an Outlook draft. Staff read and send. There is no send step in the file.",
+      "canvas": {
+        "units": "n8n canvas pixels, as saved",
+        "bounds": {
+          "minX": 40,
+          "maxX": 4580,
+          "minY": 20,
+          "maxY": 540
+        },
+        "builderNote": "Two steps nearly overlap in the saved file (Get All Inquiries and Find Customer sit 20 px apart). Draw them as found or nudge one and say so."
+      },
+      "steps": [
+        {
+          "id": "email-trigger",
+          "name": "Email Trigger",
+          "n8nType": "n8n-nodes-base.microsoftOutlookTrigger",
+          "kind": "trigger",
+          "service": "Outlook trigger",
+          "position": [
+            260,
+            400
+          ],
+          "builderNote": "Starts a run when a new email lands in the business inbox."
+        },
+        {
+          "id": "get-full-email",
+          "name": "Get Full Email",
+          "n8nType": "n8n-nodes-base.microsoftOutlook",
+          "kind": "email",
+          "service": "Outlook",
+          "position": [
+            460,
+            400
+          ],
+          "builderNote": "Fetches the full message."
+        },
+        {
+          "id": "parse-email",
+          "name": "Parse Email",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            660,
+            400
+          ],
+          "builderNote": "Reads sender, subject and body. For web-form emails it takes the customer's address from the form body. Marks emails that are not party inquiries (donation requests, franchise questions, auto-replies, staff) to skip, and reads birthday or team party from the subject."
+        },
+        {
+          "id": "should-process",
+          "name": "Should Process?",
+          "n8nType": "n8n-nodes-base.if",
+          "kind": "branch",
+          "service": "If (yes or no)",
+          "position": [
+            1100,
+            400
+          ],
+          "builderNote": "Yes continues to the inquiry log. No ends at Skip."
+        },
+        {
+          "id": "skip",
+          "name": "Skip",
+          "n8nType": "n8n-nodes-base.noOp",
+          "kind": "end",
+          "service": "No-op end marker",
+          "position": [
+            1300,
+            540
+          ],
+          "builderNote": "End of the run for emails that are not party inquiries."
+        },
+        {
+          "id": "get-all-inquiries",
+          "name": "Get All Inquiries",
+          "n8nType": "n8n-nodes-base.googleSheets",
+          "kind": "sheet",
+          "service": "Google Sheets",
+          "position": [
+            1300,
+            260
+          ],
+          "builderNote": "Reads every row of the inquiry log sheet."
+        },
+        {
+          "id": "find-customer",
+          "name": "Find Customer",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            1280,
+            260
+          ],
+          "builderNote": "Finds earlier rows for the same customer and keeps the most complete one, so a reply continues the same conversation."
+        },
+        {
+          "id": "ai-extract",
+          "name": "AI Extract",
+          "n8nType": "@n8n/n8n-nodes-langchain.openAi",
+          "kind": "ai",
+          "service": "OpenAI",
+          "position": [
+            1500,
+            260
+          ],
+          "builderNote": "A small model pulls the party details out of the email and returns them as JSON.",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "id": "process-data",
+          "name": "Process Data",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            1720,
+            260
+          ],
+          "builderNote": "Merges the new details with what is already known, normalizes the start time (an early morning time is read as afternoon and confirmed with the customer), lists what is still missing, checks group size against capacity and works out the price."
+        },
+        {
+          "id": "ready-to-book",
+          "name": "Ready to Book?",
+          "n8nType": "n8n-nodes-base.if",
+          "kind": "branch",
+          "service": "If (yes or no)",
+          "position": [
+            2380,
+            260
+          ],
+          "builderNote": "Yes goes to the availability check. No goes to a follow-up draft."
+        },
+        {
+          "id": "get-existing-blocks",
+          "name": "Get Existing Blocks",
+          "n8nType": "n8n-nodes-base.httpRequest",
+          "kind": "http",
+          "service": "HTTP request to the scheduling system",
+          "position": [
+            2600,
+            140
+          ],
+          "builderNote": "Reads the holds already on the calendar for that date."
+        },
+        {
+          "id": "get-appointments",
+          "name": "Get Appointments",
+          "n8nType": "n8n-nodes-base.httpRequest",
+          "kind": "http",
+          "service": "HTTP request to the scheduling system",
+          "position": [
+            2820,
+            140
+          ],
+          "builderNote": "Reads the booked appointments for that date."
+        },
+        {
+          "id": "check-availability",
+          "name": "Check Availability",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            3040,
+            140
+          ],
+          "builderNote": "Checks booking hours, existing holds and capacity, and finds other open start times if the slot is taken."
+        },
+        {
+          "id": "time-available",
+          "name": "Time Available?",
+          "n8nType": "n8n-nodes-base.if",
+          "kind": "branch",
+          "service": "If (yes or no)",
+          "position": [
+            3260,
+            140
+          ],
+          "builderNote": "Yes goes to the proposal. No goes to an alternatives draft."
+        },
+        {
+          "id": "make-proposal",
+          "name": "Make Proposal",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            3480,
+            20
+          ],
+          "builderNote": "Writes the proposal email: date and time, party details, add-ons, answers to the customer's questions and a deposit link."
+        },
+        {
+          "id": "make-alternatives-email",
+          "name": "Make Alternatives Email",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            3480,
+            260
+          ],
+          "builderNote": "Writes an email that offers other open times, or explains a group size or start time limit."
+        },
+        {
+          "id": "draft-proposal",
+          "name": "Draft Proposal",
+          "n8nType": "n8n-nodes-base.microsoftOutlook",
+          "kind": "email",
+          "service": "Outlook",
+          "position": [
+            3700,
+            20
+          ],
+          "builderNote": "Saves the proposal as a draft in the inbox. Staff read it and send it."
+        },
+        {
+          "id": "draft-alternatives",
+          "name": "Draft Alternatives",
+          "n8nType": "n8n-nodes-base.microsoftOutlook",
+          "kind": "email",
+          "service": "Outlook",
+          "position": [
+            3700,
+            260
+          ],
+          "builderNote": "Saves the alternatives email as a draft."
+        },
+        {
+          "id": "create-hold-block",
+          "name": "Create Hold Block",
+          "n8nType": "n8n-nodes-base.httpRequest",
+          "kind": "http",
+          "service": "HTTP request to the scheduling system",
+          "position": [
+            3920,
+            20
+          ],
+          "builderNote": "Places a hold on the calendar for the requested time."
+        },
+        {
+          "id": "merge-block-id",
+          "name": "Merge Block ID",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            4140,
+            20
+          ],
+          "builderNote": "Attaches the hold's id to the record so later replies know it exists."
+        },
+        {
+          "id": "save-proposal",
+          "name": "Save Proposal",
+          "n8nType": "n8n-nodes-base.googleSheets",
+          "kind": "sheet",
+          "service": "Google Sheets",
+          "position": [
+            4360,
+            20
+          ],
+          "builderNote": "Logs the inquiry and every form field to the sheet."
+        },
+        {
+          "id": "save-alternatives",
+          "name": "Save Alternatives",
+          "n8nType": "n8n-nodes-base.googleSheets",
+          "kind": "sheet",
+          "service": "Google Sheets",
+          "position": [
+            3920,
+            260
+          ],
+          "builderNote": "Logs it to the sheet."
+        },
+        {
+          "id": "proposal-done",
+          "name": "Proposal Done",
+          "n8nType": "n8n-nodes-base.noOp",
+          "kind": "end",
+          "service": "No-op end marker",
+          "position": [
+            4580,
+            20
+          ],
+          "builderNote": "End of the proposal path."
+        },
+        {
+          "id": "alternatives-done",
+          "name": "Alternatives Done",
+          "n8nType": "n8n-nodes-base.noOp",
+          "kind": "end",
+          "service": "No-op end marker",
+          "position": [
+            4140,
+            260
+          ],
+          "builderNote": "End of the alternatives path."
+        },
+        {
+          "id": "ai-followup",
+          "name": "AI Followup",
+          "n8nType": "@n8n/n8n-nodes-langchain.openAi",
+          "kind": "ai",
+          "service": "OpenAI",
+          "position": [
+            2600,
+            380
+          ],
+          "builderNote": "A small model writes a reply that asks for the missing details or answers the customer's questions.",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "id": "make-followup",
+          "name": "Make Followup",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            2820,
+            380
+          ],
+          "builderNote": "Cleans the model's reply into an email body."
+        },
+        {
+          "id": "draft-followup",
+          "name": "Draft Followup",
+          "n8nType": "n8n-nodes-base.microsoftOutlook",
+          "kind": "email",
+          "service": "Outlook",
+          "position": [
+            3040,
+            380
+          ],
+          "builderNote": "Saves the follow-up as a draft."
+        },
+        {
+          "id": "save-followup",
+          "name": "Save Followup",
+          "n8nType": "n8n-nodes-base.googleSheets",
+          "kind": "sheet",
+          "service": "Google Sheets",
+          "position": [
+            3260,
+            380
+          ],
+          "builderNote": "Logs it to the sheet."
+        },
+        {
+          "id": "followup-done",
+          "name": "Followup Done",
+          "n8nType": "n8n-nodes-base.noOp",
+          "kind": "end",
+          "service": "No-op end marker",
+          "position": [
+            3480,
+            380
+          ],
+          "builderNote": "End of the follow-up path."
+        },
+        {
+          "id": "ai-ready-check",
+          "name": "AI Ready Check",
+          "n8nType": "@n8n/n8n-nodes-langchain.openAi",
+          "kind": "ai",
+          "service": "OpenAI",
+          "position": [
+            1940,
+            260
+          ],
+          "builderNote": "A small model answers READY or NOT_READY from the details and the customer's latest message.",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "id": "parse-ready-check",
+          "name": "Parse Ready Check",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            2160,
+            260
+          ],
+          "builderNote": "Ready only if the model says so, nothing required is missing and there is no booking already in place."
+        },
+        {
+          "id": "ai-email-check",
+          "name": "AI Email Check",
+          "n8nType": "@n8n/n8n-nodes-langchain.openAi",
+          "kind": "ai",
+          "service": "OpenAI",
+          "position": [
+            700,
+            400
+          ],
+          "builderNote": "A small model labels the email with one word: birthday party, team party, reply to an open conversation, or skip.",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "id": "parse-email-check",
+          "name": "Parse Email Check",
+          "n8nType": "n8n-nodes-base.code",
+          "kind": "code",
+          "service": "Code step (JavaScript)",
+          "position": [
+            900,
+            400
+          ],
+          "builderNote": "Turns the one-word answer into yes or no. Staff emails are still skipped."
+        }
+      ],
+      "stickyNote": {
+        "id": "notes",
+        "name": "Notes",
+        "position": [
+          40,
+          40
+        ],
+        "size": {
+          "width": 350,
+          "height": 280
+        },
+        "contentAsFound": "## V35 - CLEAN REBUILD\n\n**Fixes:**\n1. Email extraction from form body (not sender)\n2. Proper time parsing for availability\n3. Block detection (existing holds)\n4. All form data saved to sheet\n\n**Form Formats:**\n- Birthday: Fields run together\n- Team: Fields on separate lines",
+        "builderNote": "Text exactly as saved in the final export. It is the build's own fix list for the rebuild, not site copy."
+      },
+      "connections": [
+        {
+          "from": "email-trigger",
+          "to": "get-full-email",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "get-full-email",
+          "to": "parse-email",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "parse-email",
+          "to": "ai-email-check",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "should-process",
+          "to": "get-all-inquiries",
+          "output": 0,
+          "branch": "yes"
+        },
+        {
+          "from": "should-process",
+          "to": "skip",
+          "output": 1,
+          "branch": "no"
+        },
+        {
+          "from": "get-all-inquiries",
+          "to": "find-customer",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "find-customer",
+          "to": "ai-extract",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "ai-extract",
+          "to": "process-data",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "process-data",
+          "to": "ai-ready-check",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "ready-to-book",
+          "to": "get-existing-blocks",
+          "output": 0,
+          "branch": "yes"
+        },
+        {
+          "from": "ready-to-book",
+          "to": "ai-followup",
+          "output": 1,
+          "branch": "no"
+        },
+        {
+          "from": "get-existing-blocks",
+          "to": "get-appointments",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "get-appointments",
+          "to": "check-availability",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "check-availability",
+          "to": "time-available",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "time-available",
+          "to": "make-proposal",
+          "output": 0,
+          "branch": "yes"
+        },
+        {
+          "from": "time-available",
+          "to": "make-alternatives-email",
+          "output": 1,
+          "branch": "no"
+        },
+        {
+          "from": "make-proposal",
+          "to": "draft-proposal",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "draft-proposal",
+          "to": "create-hold-block",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "create-hold-block",
+          "to": "merge-block-id",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "merge-block-id",
+          "to": "save-proposal",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "save-proposal",
+          "to": "proposal-done",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "make-alternatives-email",
+          "to": "draft-alternatives",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "draft-alternatives",
+          "to": "save-alternatives",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "save-alternatives",
+          "to": "alternatives-done",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "ai-followup",
+          "to": "make-followup",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "make-followup",
+          "to": "draft-followup",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "draft-followup",
+          "to": "save-followup",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "save-followup",
+          "to": "followup-done",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "ai-ready-check",
+          "to": "parse-ready-check",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "parse-ready-check",
+          "to": "ready-to-book",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "ai-email-check",
+          "to": "parse-email-check",
+          "output": 0,
+          "branch": null
+        },
+        {
+          "from": "parse-email-check",
+          "to": "should-process",
+          "output": 0,
+          "branch": null
+        }
+      ],
+      "paths": [
+        {
+          "id": "proposal",
+          "endsAt": "proposal-done",
+          "draftStep": "draft-proposal",
+          "steps": [
+            "email-trigger",
+            "get-full-email",
+            "parse-email",
+            "ai-email-check",
+            "parse-email-check",
+            "should-process",
+            "get-all-inquiries",
+            "find-customer",
+            "ai-extract",
+            "process-data",
+            "ai-ready-check",
+            "parse-ready-check",
+            "ready-to-book",
+            "get-existing-blocks",
+            "get-appointments",
+            "check-availability",
+            "time-available",
+            "make-proposal",
+            "draft-proposal",
+            "create-hold-block",
+            "merge-block-id",
+            "save-proposal",
+            "proposal-done"
+          ],
+          "builderNote": "Party inquiry, all details known, time open: a priced proposal draft plus a calendar hold."
+        },
+        {
+          "id": "alternatives",
+          "endsAt": "alternatives-done",
+          "draftStep": "draft-alternatives",
+          "steps": [
+            "email-trigger",
+            "get-full-email",
+            "parse-email",
+            "ai-email-check",
+            "parse-email-check",
+            "should-process",
+            "get-all-inquiries",
+            "find-customer",
+            "ai-extract",
+            "process-data",
+            "ai-ready-check",
+            "parse-ready-check",
+            "ready-to-book",
+            "get-existing-blocks",
+            "get-appointments",
+            "check-availability",
+            "time-available",
+            "make-alternatives-email",
+            "draft-alternatives",
+            "save-alternatives",
+            "alternatives-done"
+          ],
+          "builderNote": "Party inquiry, all details known, time not open: a draft offering other times."
+        },
+        {
+          "id": "followup",
+          "endsAt": "followup-done",
+          "draftStep": "draft-followup",
+          "steps": [
+            "email-trigger",
+            "get-full-email",
+            "parse-email",
+            "ai-email-check",
+            "parse-email-check",
+            "should-process",
+            "get-all-inquiries",
+            "find-customer",
+            "ai-extract",
+            "process-data",
+            "ai-ready-check",
+            "parse-ready-check",
+            "ready-to-book",
+            "ai-followup",
+            "make-followup",
+            "draft-followup",
+            "save-followup",
+            "followup-done"
+          ],
+          "builderNote": "Party inquiry with details missing or questions to answer: a follow-up draft."
+        },
+        {
+          "id": "skip",
+          "endsAt": "skip",
+          "draftStep": null,
+          "steps": [
+            "email-trigger",
+            "get-full-email",
+            "parse-email",
+            "ai-email-check",
+            "parse-email-check",
+            "should-process",
+            "skip"
+          ],
+          "builderNote": "Not a party inquiry: the run ends."
+        }
+      ]
+    },
+    "replay": {
+      "invented": true,
+      "tag": "invented-demo",
+      "builderNote": "A made-up test inquiry for the Replay button. It follows the real connections in the file. Every value here is invented; no real customer, date or price.",
+      "inquiry": {
+        "invented": true,
+        "arrivesAs": "web form email",
+        "subject": "Birthday Party Inquiry",
+        "fields": {
+          "partyType": "birthday",
+          "location": "Location A",
+          "date": "2026-02-14",
+          "startTime": "2:00 pm",
+          "partyLength": "90 minutes",
+          "childFirstName": "Sam",
+          "childAge": 8
+        }
+      },
+      "takesPath": "proposal",
+      "endsInDraft": "draft-proposal",
+      "steps": [
+        {
+          "step": "email-trigger",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "get-full-email",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "parse-email",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "ai-email-check",
+          "invented": true,
+          "shows": "BIRTHDAY_PARTY"
+        },
+        {
+          "step": "parse-email-check",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "should-process",
+          "invented": true,
+          "shows": "yes"
+        },
+        {
+          "step": "get-all-inquiries",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "find-customer",
+          "invented": true,
+          "shows": "no earlier rows"
+        },
+        {
+          "step": "ai-extract",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "process-data",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "ai-ready-check",
+          "invented": true,
+          "shows": "READY"
+        },
+        {
+          "step": "parse-ready-check",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "ready-to-book",
+          "invented": true,
+          "shows": "yes"
+        },
+        {
+          "step": "get-existing-blocks",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "get-appointments",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "check-availability",
+          "invented": true,
+          "shows": "slot open"
+        },
+        {
+          "step": "time-available",
+          "invented": true,
+          "shows": "yes"
+        },
+        {
+          "step": "make-proposal",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "draft-proposal",
+          "invented": true,
+          "shows": "draft saved, not sent"
+        },
+        {
+          "step": "create-hold-block",
+          "invented": true,
+          "shows": "hold placed"
+        },
+        {
+          "step": "merge-block-id",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "save-proposal",
+          "invented": true,
+          "shows": null
+        },
+        {
+          "step": "proposal-done",
+          "invented": true,
+          "shows": null
+        }
+      ]
+    },
+    "versionStrip": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08",
+      "basis": "File names and save dates of every saved export of this workflow on Cruz's Mac, Dec 9, 2025 to Feb 3, 2026, plus a node count read from each file. Times are Mountain Time.",
+      "window": {
+        "from": "2025-12-09",
+        "to": "2026-02-03",
+        "days": 57
+      },
+      "counts": {
+        "savedExports": {
+          "value": 120,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "file listing, Dec 9, 2025 to Feb 3, 2026",
+          "inDownloadsFolder": 118,
+          "onDesktop": 2
+        },
+        "daysWithASave": {
+          "value": 21,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "days in the window with at least one save"
+        },
+        "busiestDay": {
+          "value": 15,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "most saves in one day (a tie)",
+          "dates": [
+            "2025-12-22",
+            "2026-01-20"
+          ]
+        },
+        "longestGapDays": {
+          "value": 13,
+          "tag": "VERIFIED",
+          "asOf": "2026-10-08",
+          "basis": "longest run of days with no save"
+        }
+      },
+      "markers": [
+        {
+          "id": "first-save",
+          "date": "2025-12-09",
+          "time": "09:17",
+          "nodes": 24,
+          "steps": 13,
+          "file": "birthday_party_workflow.json",
+          "fileAnon": "birthday_party_workflow.json"
+        },
+        {
+          "id": "fewest-nodes",
+          "date": "2025-12-20",
+          "time": "16:17",
+          "nodes": 10,
+          "steps": 10,
+          "file": "core_soccer_workflowyeahhhh.json",
+          "fileAnon": "client_workflowyeahhhh.json"
+        },
+        {
+          "id": "most-nodes",
+          "date": "2025-12-21",
+          "time": "18:49",
+          "nodes": 54,
+          "steps": 44,
+          "file": "core-soccer-tech-party-workflow.json",
+          "fileAnon": "client-party-workflow.json"
+        },
+        {
+          "id": "last-save",
+          "date": "2026-02-03",
+          "time": "14:10",
+          "nodes": 34,
+          "steps": 33,
+          "file": "core-soccer-v103.json",
+          "fileAnon": "client-v103.json"
+        }
+      ],
+      "nodesVersusSteps": "nodes counts everything on the canvas, sticky notes included; steps leaves the sticky notes out. The first save has 24 nodes but 13 steps (11 sticky notes). Use steps when the strip talks about the size of the system.",
+      "days": [
+        {
+          "date": "2025-12-09",
+          "exports": 1
+        },
+        {
+          "date": "2025-12-10",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-11",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-12",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-13",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-14",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-15",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-16",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-17",
+          "exports": 1
+        },
+        {
+          "date": "2025-12-18",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-19",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-20",
+          "exports": 14
+        },
+        {
+          "date": "2025-12-21",
+          "exports": 11
+        },
+        {
+          "date": "2025-12-22",
+          "exports": 15
+        },
+        {
+          "date": "2025-12-23",
+          "exports": 4
+        },
+        {
+          "date": "2025-12-24",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-25",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-26",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-27",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-28",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-29",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-30",
+          "exports": 0
+        },
+        {
+          "date": "2025-12-31",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-01",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-02",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-03",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-04",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-05",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-06",
+          "exports": 10
+        },
+        {
+          "date": "2026-01-07",
+          "exports": 14
+        },
+        {
+          "date": "2026-01-08",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-09",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-10",
+          "exports": 1
+        },
+        {
+          "date": "2026-01-11",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-12",
+          "exports": 6
+        },
+        {
+          "date": "2026-01-13",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-14",
+          "exports": 4
+        },
+        {
+          "date": "2026-01-15",
+          "exports": 8
+        },
+        {
+          "date": "2026-01-16",
+          "exports": 5
+        },
+        {
+          "date": "2026-01-17",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-18",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-19",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-20",
+          "exports": 15
+        },
+        {
+          "date": "2026-01-21",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-22",
+          "exports": 1
+        },
+        {
+          "date": "2026-01-23",
+          "exports": 1
+        },
+        {
+          "date": "2026-01-24",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-25",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-26",
+          "exports": 1
+        },
+        {
+          "date": "2026-01-27",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-28",
+          "exports": 1
+        },
+        {
+          "date": "2026-01-29",
+          "exports": 2
+        },
+        {
+          "date": "2026-01-30",
+          "exports": 0
+        },
+        {
+          "date": "2026-01-31",
+          "exports": 0
+        },
+        {
+          "date": "2026-02-01",
+          "exports": 2
+        },
+        {
+          "date": "2026-02-02",
+          "exports": 0
+        },
+        {
+          "date": "2026-02-03",
+          "exports": 3
+        }
+      ],
+      "exports": [
+        {
+          "date": "2025-12-09",
+          "time": "09:17",
+          "file": "birthday_party_workflow.json",
+          "fileAnon": "birthday_party_workflow.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 13
+        },
+        {
+          "date": "2025-12-17",
+          "time": "20:39",
+          "file": "core_soccer_workflow.json",
+          "fileAnon": "client_workflow.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 18
+        },
+        {
+          "date": "2025-12-20",
+          "time": "10:16",
+          "file": "core_soccer_workflow67.json",
+          "fileAnon": "client_workflow67.json",
+          "savedIn": "Downloads folder",
+          "nodes": 13,
+          "steps": 13
+        },
+        {
+          "date": "2025-12-20",
+          "time": "10:20",
+          "file": "core_soccer_workflow6.json",
+          "fileAnon": "client_workflow6.json",
+          "savedIn": "Downloads folder",
+          "nodes": 15,
+          "steps": 14
+        },
+        {
+          "date": "2025-12-20",
+          "time": "10:40",
+          "file": "core_soccer_workflow\\\\\\.json",
+          "fileAnon": "client_workflow\\\\\\.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 20
+        },
+        {
+          "date": "2025-12-20",
+          "time": "15:29",
+          "file": "core_soccer_workflowni.json",
+          "fileAnon": "client_workflowni.json",
+          "savedIn": "Downloads folder",
+          "nodes": 17,
+          "steps": 16
+        },
+        {
+          "date": "2025-12-20",
+          "time": "15:58",
+          "file": "1111.json",
+          "fileAnon": "1111.json",
+          "savedIn": "Downloads folder",
+          "nodes": 17,
+          "steps": 16
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:01",
+          "file": "core_soccer.json",
+          "fileAnon": "client.json",
+          "savedIn": "Downloads folder",
+          "nodes": 17,
+          "steps": 16
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:04",
+          "file": "core_soccer_workflowyes.json",
+          "fileAnon": "client_workflowyes.json",
+          "savedIn": "Downloads folder",
+          "nodes": 17,
+          "steps": 16
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:08",
+          "file": "core_soccer_workflowreal.json",
+          "fileAnon": "client_workflowreal.json",
+          "savedIn": "Downloads folder",
+          "nodes": 19,
+          "steps": 18
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:12",
+          "file": "core_soccer_workflowwwwwww.json",
+          "fileAnon": "client_workflowwwwwww.json",
+          "savedIn": "Downloads folder",
+          "nodes": 19,
+          "steps": 18
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:15",
+          "file": "core_soccer_workflowrrrrrrrr.json",
+          "fileAnon": "client_workflowrrrrrrrr.json",
+          "savedIn": "Downloads folder",
+          "nodes": 20,
+          "steps": 19
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:17",
+          "file": "core_soccer_workflowyeahhhh.json",
+          "fileAnon": "client_workflowyeahhhh.json",
+          "savedIn": "Downloads folder",
+          "nodes": 10,
+          "steps": 10
+        },
+        {
+          "date": "2025-12-20",
+          "time": "16:20",
+          "file": "we did it. json.json",
+          "fileAnon": "we did it. json.json",
+          "savedIn": "Downloads folder",
+          "nodes": 10,
+          "steps": 10
+        },
+        {
+          "date": "2025-12-20",
+          "time": "22:17",
+          "file": "core_soccer_workflowother.json",
+          "fileAnon": "client_workflowother.json",
+          "savedIn": "Downloads folder",
+          "nodes": 16,
+          "steps": 15
+        },
+        {
+          "date": "2025-12-20",
+          "time": "22:25",
+          "file": "core_soccer_workflow67676767676.json",
+          "fileAnon": "client_workflow67676767676.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "13:10",
+          "file": "Final workflow.json",
+          "fileAnon": "Final workflow.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "17:08",
+          "file": "core_soccer_workflowiconadnad.json",
+          "fileAnon": "client_workflowiconadnad.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "17:12",
+          "file": ".json.json",
+          "fileAnon": ".json.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "17:13",
+          "file": "core_fnaum.json",
+          "fileAnon": "client_fnaum.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "17:20",
+          "file": "core_soccer_workflowretar.json",
+          "fileAnon": "client_workflowretar.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "17:58",
+          "file": "orkflow.json",
+          "fileAnon": "orkflow.json",
+          "savedIn": "Downloads folder",
+          "nodes": 29,
+          "steps": 27
+        },
+        {
+          "date": "2025-12-21",
+          "time": "18:31",
+          "file": "pleasse.json",
+          "fileAnon": "pleasse.json",
+          "savedIn": "Downloads folder",
+          "nodes": 28,
+          "steps": 26
+        },
+        {
+          "date": "2025-12-21",
+          "time": "18:49",
+          "file": "core-soccer-tech-party-workflow.json",
+          "fileAnon": "client-party-workflow.json",
+          "savedIn": "Downloads folder",
+          "nodes": 54,
+          "steps": 44
+        },
+        {
+          "date": "2025-12-21",
+          "time": "19:25",
+          "file": "core-soccer-tech-workflow-v2.json",
+          "fileAnon": "client-workflow-v2.json",
+          "savedIn": "Downloads folder",
+          "nodes": 44,
+          "steps": 40
+        },
+        {
+          "date": "2025-12-21",
+          "time": "19:30",
+          "file": "core-soccer-tech-v3-fixed.json",
+          "fileAnon": "client-v3-fixed.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 19
+        },
+        {
+          "date": "2025-12-21",
+          "time": "23:50",
+          "file": "core-soccer-tech-full-v4.json",
+          "fileAnon": "client-full-v4.json",
+          "savedIn": "Downloads folder",
+          "nodes": 34,
+          "steps": 31
+        },
+        {
+          "date": "2025-12-22",
+          "time": "00:01",
+          "file": "core-soccer-tech-v5-fixed.json",
+          "fileAnon": "client-v5-fixed.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 28
+        },
+        {
+          "date": "2025-12-22",
+          "time": "00:38",
+          "file": "core-soccer-tech-v6-fixed.json",
+          "fileAnon": "client-v6-fixed.json",
+          "savedIn": "Downloads folder",
+          "nodes": 31,
+          "steps": 29
+        },
+        {
+          "date": "2025-12-22",
+          "time": "00:51",
+          "file": "core-soccer-tech-v7.json",
+          "fileAnon": "client-v7.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 28
+        },
+        {
+          "date": "2025-12-22",
+          "time": "10:44",
+          "file": "core-soccer-tech-v8.json",
+          "fileAnon": "client-v8.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 20
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:01",
+          "file": "core-soccer-tech-v9.json",
+          "fileAnon": "client-v9.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 23
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:07",
+          "file": "core-soccer-tech-v10.json",
+          "fileAnon": "client-v10.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 20
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:13",
+          "file": "core-soccer-v11.json",
+          "fileAnon": "client-v11.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:19",
+          "file": "core-soccer-v12.json",
+          "fileAnon": "client-v12.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:24",
+          "file": "core-soccer-v13.json",
+          "fileAnon": "client-v13.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:30",
+          "file": "core-soccer-v14.json",
+          "fileAnon": "client-v14.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "11:36",
+          "file": "core-soccer-v15.json",
+          "fileAnon": "client-v15.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "15:08",
+          "file": "core-soccer-v16.json",
+          "fileAnon": "client-v16.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "15:15",
+          "file": "core-soccer-v17.json",
+          "fileAnon": "client-v17.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "15:25",
+          "file": "core-soccer-v18.json",
+          "fileAnon": "client-v18.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-22",
+          "time": "15:45",
+          "file": "core-soccer-v19.json",
+          "fileAnon": "client-v19.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-23",
+          "time": "11:52",
+          "file": "core-soccer-v20.json",
+          "fileAnon": "client-v20.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-23",
+          "time": "12:11",
+          "file": "core-soccer-v21.json",
+          "fileAnon": "client-v21.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-23",
+          "time": "17:51",
+          "file": "core-soccer-v22.json",
+          "fileAnon": "client-v22.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 21
+        },
+        {
+          "date": "2025-12-23",
+          "time": "18:12",
+          "file": "core-soccer-v23.json",
+          "fileAnon": "client-v23.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 19
+        },
+        {
+          "date": "2026-01-06",
+          "time": "10:06",
+          "file": "Core_Soccer_Birthday_Agent.json",
+          "fileAnon": "client_Birthday_Agent.json",
+          "savedIn": "Desktop",
+          "nodes": 22,
+          "steps": 22
+        },
+        {
+          "date": "2026-01-06",
+          "time": "10:25",
+          "file": "Core_Soccer_v23_Import_Me.json",
+          "fileAnon": "client_v23_Import_Me.json",
+          "savedIn": "Desktop",
+          "nodes": 21,
+          "steps": 19
+        },
+        {
+          "date": "2026-01-06",
+          "time": "11:03",
+          "file": "core-soccer-v24.json",
+          "fileAnon": "client-v24.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 19
+        },
+        {
+          "date": "2026-01-06",
+          "time": "13:21",
+          "file": "core-soccer-v24_1.json",
+          "fileAnon": "client-v24_1.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 19
+        },
+        {
+          "date": "2026-01-06",
+          "time": "14:35",
+          "file": "workflow.json",
+          "fileAnon": "workflow.json",
+          "savedIn": "Downloads folder",
+          "nodes": 22,
+          "steps": 20
+        },
+        {
+          "date": "2026-01-06",
+          "time": "20:20",
+          "file": "core-soccer-v25.json",
+          "fileAnon": "client-v25.json",
+          "savedIn": "Downloads folder",
+          "nodes": 24,
+          "steps": 21
+        },
+        {
+          "date": "2026-01-06",
+          "time": "20:30",
+          "file": "workflow_oauth.json",
+          "fileAnon": "workflow_oauth.json",
+          "savedIn": "Downloads folder",
+          "nodes": 21,
+          "steps": 19
+        },
+        {
+          "date": "2026-01-06",
+          "time": "20:36",
+          "file": "core-soccer-v26.json",
+          "fileAnon": "client-v26.json",
+          "savedIn": "Downloads folder",
+          "nodes": 25,
+          "steps": 22
+        },
+        {
+          "date": "2026-01-06",
+          "time": "20:36",
+          "file": "workflow_oauth_with_history.json",
+          "fileAnon": "workflow_oauth_with_history.json",
+          "savedIn": "Downloads folder",
+          "nodes": 25,
+          "steps": 23
+        },
+        {
+          "date": "2026-01-06",
+          "time": "20:41",
+          "file": "core-soccer-v27.json",
+          "fileAnon": "client-v27.json",
+          "savedIn": "Downloads folder",
+          "nodes": 31,
+          "steps": 28
+        },
+        {
+          "date": "2026-01-07",
+          "time": "09:34",
+          "file": "core-soccer-v28.json",
+          "fileAnon": "client-v28.json",
+          "savedIn": "Downloads folder",
+          "nodes": 29,
+          "steps": 26
+        },
+        {
+          "date": "2026-01-07",
+          "time": "09:44",
+          "file": "core-soccer-v29.json",
+          "fileAnon": "client-v29.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "09:53",
+          "file": "core-soccer-v30.json",
+          "fileAnon": "client-v30.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "10:01",
+          "file": "core-soccer-v31.json",
+          "fileAnon": "client-v31.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "10:25",
+          "file": "core-soccer-v32.json",
+          "fileAnon": "client-v32.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "10:30",
+          "file": "core-soccer-v33.json",
+          "fileAnon": "client-v33.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "10:37",
+          "file": "core-soccer-v34.json",
+          "fileAnon": "client-v34.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "12:47",
+          "file": "core-soccer-v35.json",
+          "fileAnon": "client-v35.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "13:07",
+          "file": "core-soccer-v36.json",
+          "fileAnon": "client-v36.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "13:14",
+          "file": "core-soccer-v37.json",
+          "fileAnon": "client-v37.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "13:21",
+          "file": "core-soccer-v38.json",
+          "fileAnon": "client-v38.json",
+          "savedIn": "Downloads folder",
+          "nodes": 45,
+          "steps": 42
+        },
+        {
+          "date": "2026-01-07",
+          "time": "13:50",
+          "file": "core-soccer-v39.json",
+          "fileAnon": "client-v39.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-07",
+          "time": "21:37",
+          "file": "core-soccer-v40.json",
+          "fileAnon": "client-v40.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-07",
+          "time": "21:47",
+          "file": "core-soccer-v41.json",
+          "fileAnon": "client-v41.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-10",
+          "time": "12:52",
+          "file": "core-soccer-v42.json",
+          "fileAnon": "client-v42.json",
+          "savedIn": "Downloads folder",
+          "nodes": 35,
+          "steps": 32
+        },
+        {
+          "date": "2026-01-12",
+          "time": "09:06",
+          "file": "core-soccer-v43.json",
+          "fileAnon": "client-v43.json",
+          "savedIn": "Downloads folder",
+          "nodes": 35,
+          "steps": 32
+        },
+        {
+          "date": "2026-01-12",
+          "time": "09:22",
+          "file": "core-soccer-v44.json",
+          "fileAnon": "client-v44.json",
+          "savedIn": "Downloads folder",
+          "nodes": 35,
+          "steps": 32
+        },
+        {
+          "date": "2026-01-12",
+          "time": "10:03",
+          "file": "core-soccer-v45.json",
+          "fileAnon": "client-v45.json",
+          "savedIn": "Downloads folder",
+          "nodes": 35,
+          "steps": 32
+        },
+        {
+          "date": "2026-01-12",
+          "time": "10:36",
+          "file": "core-soccer-v46.json",
+          "fileAnon": "client-v46.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-12",
+          "time": "19:22",
+          "file": "core-soccer-v47.json",
+          "fileAnon": "client-v47.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-12",
+          "time": "19:49",
+          "file": "core-soccer-v48.json",
+          "fileAnon": "client-v48.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-14",
+          "time": "20:33",
+          "file": "core-soccer-v50.json",
+          "fileAnon": "client-v50.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-14",
+          "time": "21:15",
+          "file": "core-soccer-v51.json",
+          "fileAnon": "client-v51.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-14",
+          "time": "21:26",
+          "file": "core-soccer-v52.json",
+          "fileAnon": "client-v52.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-14",
+          "time": "21:46",
+          "file": "core-soccer-v53.json",
+          "fileAnon": "client-v53.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "19:47",
+          "file": "core-soccer-v55.json",
+          "fileAnon": "client-v55.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "20:05",
+          "file": "core-soccer-v56.json",
+          "fileAnon": "client-v56.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "20:14",
+          "file": "core-soccer-v57.json",
+          "fileAnon": "client-v57.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "20:27",
+          "file": "core-soccer-v58.json",
+          "fileAnon": "client-v58.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "20:39",
+          "file": "core-soccer-v59.json",
+          "fileAnon": "client-v59.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "21:10",
+          "file": "core-soccer-v60.json",
+          "fileAnon": "client-v60.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "21:22",
+          "file": "core-soccer-v61.json",
+          "fileAnon": "client-v61.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-15",
+          "time": "21:33",
+          "file": "core-soccer-v65.json",
+          "fileAnon": "client-v65.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-16",
+          "time": "08:42",
+          "file": "core-soccer-v66.json",
+          "fileAnon": "client-v66.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-16",
+          "time": "09:00",
+          "file": "core-soccer-v67.json",
+          "fileAnon": "client-v67.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-16",
+          "time": "09:07",
+          "file": "core-soccer-v68.json",
+          "fileAnon": "client-v68.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-16",
+          "time": "09:18",
+          "file": "core-soccer-v69.json",
+          "fileAnon": "client-v69.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-16",
+          "time": "09:31",
+          "file": "core-soccer-v70.json",
+          "fileAnon": "client-v70.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-20",
+          "time": "08:54",
+          "file": "core-soccer-v71.json",
+          "fileAnon": "client-v71.json",
+          "savedIn": "Downloads folder",
+          "nodes": 30,
+          "steps": 29
+        },
+        {
+          "date": "2026-01-20",
+          "time": "09:06",
+          "file": "core-soccer-v72.json",
+          "fileAnon": "client-v72.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "09:34",
+          "file": "core-soccer-v73.json",
+          "fileAnon": "client-v73.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "09:39",
+          "file": "core-soccer-v74.json",
+          "fileAnon": "client-v74.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "09:59",
+          "file": "core-soccer-v75.json",
+          "fileAnon": "client-v75.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "10:09",
+          "file": "core-soccer-v76.json",
+          "fileAnon": "client-v76.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "10:28",
+          "file": "core-soccer-v80.json",
+          "fileAnon": "client-v80.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "10:35",
+          "file": "core-soccer-v80_1.json",
+          "fileAnon": "client-v80_1.json",
+          "savedIn": "Downloads folder",
+          "nodes": 36,
+          "steps": 35
+        },
+        {
+          "date": "2026-01-20",
+          "time": "12:14",
+          "file": "core-soccer-v81.json",
+          "fileAnon": "client-v81.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-20",
+          "time": "12:31",
+          "file": "core-soccer-v82.json",
+          "fileAnon": "client-v82.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-20",
+          "time": "12:57",
+          "file": "core-soccer-v83.json",
+          "fileAnon": "client-v83.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-20",
+          "time": "13:06",
+          "file": "core-soccer-v84.json",
+          "fileAnon": "client-v84.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-20",
+          "time": "13:14",
+          "file": "core-soccer-v85.json",
+          "fileAnon": "client-v85.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-20",
+          "time": "13:18",
+          "file": "core-soccer-v86.json",
+          "fileAnon": "client-v86.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-20",
+          "time": "15:56",
+          "file": "core-soccer-v87.json",
+          "fileAnon": "client-v87.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-22",
+          "time": "18:57",
+          "file": "core-soccer-v88.json",
+          "fileAnon": "client-v88.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-23",
+          "time": "08:43",
+          "file": "core-soccer-v89.json",
+          "fileAnon": "client-v89.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-26",
+          "time": "13:54",
+          "file": "core-soccer-v90.json",
+          "fileAnon": "client-v90.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-28",
+          "time": "21:16",
+          "file": "core-soccer-v91.json",
+          "fileAnon": "client-v91.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-29",
+          "time": "12:40",
+          "file": "core-soccer-v92.json",
+          "fileAnon": "client-v92.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-01-29",
+          "time": "12:45",
+          "file": "core-soccer-v93.json",
+          "fileAnon": "client-v93.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-02-01",
+          "time": "21:50",
+          "file": "core-soccer-v99.json",
+          "fileAnon": "client-v99.json",
+          "savedIn": "Downloads folder",
+          "nodes": 32,
+          "steps": 31
+        },
+        {
+          "date": "2026-02-01",
+          "time": "21:53",
+          "file": "core-soccer-v100.json",
+          "fileAnon": "client-v100.json",
+          "savedIn": "Downloads folder",
+          "nodes": 34,
+          "steps": 33
+        },
+        {
+          "date": "2026-02-03",
+          "time": "13:50",
+          "file": "core-soccer-v101.json",
+          "fileAnon": "client-v101.json",
+          "savedIn": "Downloads folder",
+          "nodes": 34,
+          "steps": 33
+        },
+        {
+          "date": "2026-02-03",
+          "time": "13:59",
+          "file": "core-soccer-v102.json",
+          "fileAnon": "client-v102.json",
+          "savedIn": "Downloads folder",
+          "nodes": 34,
+          "steps": 33
+        },
+        {
+          "date": "2026-02-03",
+          "time": "14:10",
+          "file": "core-soccer-v103.json",
+          "fileAnon": "client-v103.json",
+          "savedIn": "Downloads folder",
+          "nodes": 34,
+          "steps": 33
+        }
+      ],
+      "reconcile": "The checked company list counted 119 exports (117 in Downloads, 2 on the Desktop). This listing finds 120: one export whose file name contains backslashes was missed before. Counted: workflow exports n8n can open (birth time of each file, Mountain Time). Not counted: the seven knowledge-base generator files from Dec 10, 2025 (firstAskSideWorkflow) and four files from Dec 9 and Dec 18, 2025 that are not valid workflow files. The safe line, more than 100 saved versions, holds either way."
+    },
+    "firstAskSideWorkflow": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08",
+      "basis": "file listing and a text search of each file",
+      "builderNote": "Separate from the inquiry workflow and not counted in the strip: knowledge-base generator exports for a voice receptionist idea, saved the day after the first call.",
+      "date": "2025-12-10",
+      "exports": {
+        "value": 7,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "knowledge-base generator exports saved that day"
+      },
+      "exportsThatNameTheClientSite": {
+        "value": 1,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "exports whose text contains the client's web domain"
+      }
+    },
+    "nameSwitch": {
+      "fieldsThatCarryTheCompanyName": [
+        "versionStrip.exports[].file",
+        "versionStrip.markers[].file"
+      ],
+      "anonymousFallback": [
+        "versionStrip.exports[].fileAnon",
+        "versionStrip.markers[].fileAnon"
+      ],
+      "builderNote": "Step names, positions and connections carry no company name. Only the saved file names do. When this node's name switch is off, show fileAnon (or no file names)."
+    },
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "What should a reviewer notice when the replay runs?"
+      },
+      {
+        "field": "altText",
+        "value": null,
+        "question": "How would you describe this diagram to someone who cannot see it?"
+      },
+      {
+        "field": "versionStripCaption",
+        "value": null,
+        "question": "What happened between the 10-node save on Dec 20 and the 54-node save the next day?"
+      }
+    ]
+  },
+  "sources": [
+    "The final n8n workflow export for the inquiry system (34 nodes, saved Feb 3, 2026): step names, types, positions and connections only",
+    "File names and save dates of every saved export of that workflow, Dec 9, 2025 to Feb 3, 2026",
+    "Checked company list, Oct 8, 2026 (dates, what was built, the earlier export count)",
+    "Portfolio plan, Oct 8, 2026 (what this visual should show)"
+  ]
+}

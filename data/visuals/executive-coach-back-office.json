@@ -1,0 +1,243 @@
+{
+  "slug": "executive-coach-back-office",
+  "kind": "checkpoint-replay",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "pipeline": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-05",
+      "basis": "the post-call worker on the main branch as deployed on Oct 5, 2026: its checkpoint steps in code order; descriptions generalized",
+      "name": "post-call job",
+      "steps": [
+        {
+          "order": 1,
+          "checkpoint": "filed",
+          "workingLabel": "File the transcript",
+          "builderNote": "The transcript reaches the coach's own cloud drive first, before anything that can fail expensively. An AI outage still leaves the call on file."
+        },
+        {
+          "order": 2,
+          "checkpoint": "analysed",
+          "workingLabel": "Read the call",
+          "builderNote": "An AI pass reads the call once: summary, decisions, log lines and durable facts."
+        },
+        {
+          "order": 3,
+          "checkpoint": "history",
+          "workingLabel": "History entry",
+          "builderNote": "A dated entry is added to the client's history document. It refuses to write itself twice."
+        },
+        {
+          "order": 4,
+          "checkpoint": "brief",
+          "workingLabel": "Client brief update",
+          "builderNote": "New goals or changed context are appended to an updates section of the client's brief. Whatever the coach wrote above it is never touched."
+        },
+        {
+          "order": 5,
+          "checkpoint": "recorded",
+          "workingLabel": "Save for the dashboard",
+          "builderNote": "The call, its transcript and a readable summary are saved so the dashboard never waits on the drive."
+        },
+        {
+          "order": 6,
+          "checkpoint": "hours",
+          "workingLabel": "Credential hours",
+          "builderNote": "Logs coaching hours to the coach's hours sheet when that setting is on. A name the sheet has never seen is held for a person, never guessed. A sheet error never blocks the job."
+        },
+        {
+          "order": 7,
+          "checkpoint": "commitments",
+          "workingLabel": "Commitments",
+          "builderNote": "Who owes what. Only items backed by a quote found in the transcript survive."
+        },
+        {
+          "order": 8,
+          "checkpoint": "testimonials",
+          "workingLabel": "Testimonial candidates",
+          "builderNote": "Quotable lines are saved and wait for the coach's yes. Nothing is ever posted."
+        },
+        {
+          "order": 9,
+          "checkpoint": "practice",
+          "workingLabel": "Practice notes",
+          "builderNote": "Facts about the coach's own practice go into a practice knowledge base."
+        }
+      ],
+      "whyCheckpoints": "Steps 3 and 5 write things the coach reads, so running them twice is not a harmless retry. Each finished step writes a checkpoint; a retried job skips every step already marked and resumes where it died.",
+      "queue": {
+        "claim": "oldest queued job first, claimed with FOR UPDATE SKIP LOCKED so two workers never take the same job",
+        "duplicateGuard": "an idempotency key makes queueing the same call twice a no-op",
+        "rescue": "when the queue is idle, a job left running for 15 minutes by a dead process goes back in the queue",
+        "giveUpAfterAttempts": 5,
+        "pollSeconds": 5,
+        "onError": "a step that raises an error marks the job failed and keeps the error text; it is recorded, never lost"
+      }
+    },
+    "replay": {
+      "invented": true,
+      "tag": "invented-demo",
+      "builderNote": "A made-up run for the Replay button. The client, date and timings are invented. The behavior follows the code: a job that dies at step 4 resumes at step 4, not step 1.",
+      "call": {
+        "client": "Client A",
+        "date": "2026-10-01",
+        "label": "Coaching call",
+        "invented": true
+      },
+      "timeline": [
+        {
+          "atSeconds": 0,
+          "event": "job queued after the call ends",
+          "invented": true
+        },
+        {
+          "atSeconds": 5,
+          "event": "attempt 1 claims the job",
+          "attempt": 1,
+          "invented": true
+        },
+        {
+          "attempt": 1,
+          "steps": [
+            {
+              "order": 1,
+              "checkpoint": "filed",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 2,
+              "checkpoint": "analysed",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 3,
+              "checkpoint": "history",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 4,
+              "checkpoint": "brief",
+              "result": "interrupted: the worker process restarted mid-step (for example a deploy)"
+            }
+          ],
+          "invented": true
+        },
+        {
+          "atMinutes": 15,
+          "event": "the job has sat in running for 15 minutes; the idle worker puts it back in the queue",
+          "invented": true
+        },
+        {
+          "event": "attempt 2 claims the job",
+          "attempt": 2,
+          "invented": true
+        },
+        {
+          "attempt": 2,
+          "steps": [
+            {
+              "order": 1,
+              "checkpoint": "filed",
+              "result": "skipped, checkpoint found"
+            },
+            {
+              "order": 2,
+              "checkpoint": "analysed",
+              "result": "skipped, checkpoint found"
+            },
+            {
+              "order": 3,
+              "checkpoint": "history",
+              "result": "skipped, checkpoint found"
+            },
+            {
+              "order": 4,
+              "checkpoint": "brief",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 5,
+              "checkpoint": "recorded",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 6,
+              "checkpoint": "hours",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 7,
+              "checkpoint": "commitments",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 8,
+              "checkpoint": "testimonials",
+              "result": "done, checkpoint written"
+            },
+            {
+              "order": 9,
+              "checkpoint": "practice",
+              "result": "done, checkpoint written"
+            }
+          ],
+          "invented": true
+        },
+        {
+          "event": "job done; the call is on the dashboard",
+          "invented": true
+        }
+      ],
+      "failsAtStep": 4,
+      "resumesAtStep": 4
+    },
+    "counts": {
+      "testsPassedAtDeploy": {
+        "value": 959,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-05",
+        "basis": "test run at the Oct 5 deploy of the main branch (briefing P1)"
+      },
+      "testFunctions": {
+        "value": 918,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-05",
+        "basis": "test functions on the main branch, recounted Oct 8"
+      },
+      "pythonLines": {
+        "value": 39724,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-05",
+        "basis": "line count of the Python files on the main branch, recounted Oct 8"
+      },
+      "commits": {
+        "value": 380,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-05",
+        "basis": "commits on the main branch, recounted Oct 8"
+      }
+    },
+    "rules": [
+      "The client is never named, quoted or shown. No screenshots of the live system.",
+      "Any screenshot comes from a demo seeded with invented data, after its leak fixes."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "A job dying halfway: what happened, how did you notice, and what changed?"
+      },
+      {
+        "field": "altText",
+        "value": null,
+        "question": "How would you describe the replay to someone who cannot see it?"
+      }
+    ]
+  },
+  "sources": [
+    "The post-call worker and job queue code on the main branch, as deployed Oct 5, 2026 (step names, order and queue behavior only)",
+    "Academy briefing, section P1 (tests passed at the Oct 5 deploy)",
+    "Read-only git counts on the main branch, Oct 8, 2026 (commits, Python lines, test functions)"
+  ]
+}

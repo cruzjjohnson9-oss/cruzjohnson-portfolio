@@ -1,0 +1,173 @@
+{
+  "slug": "evolv",
+  "kind": "phase-strip",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "pipeline": {
+      "tag": "VERIFIED",
+      "asOf": "2026-03-25",
+      "basis": "the nine phase scripts of the cold-email pipeline (file dates Mar 25, 2026); names generalized, no lead data read",
+      "phases": [
+        {
+          "number": 1,
+          "script": "phase1_import_leads.py",
+          "workingLabel": "Import leads",
+          "builderNote": "Loads a lead-database export into a Google Sheet and gives every row its own id.",
+          "usesAI": false
+        },
+        {
+          "number": 2,
+          "script": "phase2_filter_gate.py",
+          "workingLabel": "Filter gate",
+          "builderNote": "Blocks leads with missing fields or duplicates before any paid step runs.",
+          "usesAI": false
+        },
+        {
+          "number": 3,
+          "script": "phase3_verify_emails.py",
+          "workingLabel": "Verify emails",
+          "builderNote": "Checks each address with an email-verification service and keeps only deliverable ones.",
+          "usesAI": false
+        },
+        {
+          "number": 4,
+          "script": "phase4_scrape_websites.py",
+          "workingLabel": "Scrape websites",
+          "builderNote": "Saves each lead's homepage as text: a batch scraper first, a plain Python fallback for misses.",
+          "usesAI": false
+        },
+        {
+          "number": 5,
+          "script": "phase5_summarize_pages.py",
+          "workingLabel": "Summarize pages",
+          "builderNote": "A small model writes a short summary of each saved page.",
+          "usesAI": true
+        },
+        {
+          "number": 6,
+          "script": "phase6_aggregate.py",
+          "workingLabel": "Aggregate",
+          "builderNote": "Combines the summaries into one context per lead. Local only, no API calls.",
+          "usesAI": false
+        },
+        {
+          "number": 7,
+          "script": "phase7_generate_relevance.py",
+          "workingLabel": "Write the relevance line",
+          "builderNote": "One model call per lead writes the opener for email 1 and a business detail for emails 2 and 3, with prompts per target industry.",
+          "usesAI": true
+        },
+        {
+          "number": 8,
+          "script": "phase8_writeback.py",
+          "workingLabel": "Write back",
+          "builderNote": "Routes finished leads to campaign-ready tabs by industry.",
+          "usesAI": false
+        },
+        {
+          "number": 9,
+          "script": "phase9_instantly_push.py",
+          "workingLabel": "Push to the sender",
+          "builderNote": "Pushes campaign-ready leads into the sending platform's campaigns.",
+          "usesAI": false
+        }
+      ],
+      "shortRun": {
+        "phases": [
+          1,
+          2,
+          8,
+          9
+        ],
+        "tag": "VERIFIED",
+        "asOf": "2026-03-25",
+        "basis": "the pipeline's orchestrator script, default run",
+        "builderNote": "After the switch to a lead-magnet approach, leads arrived already verified, so the default run skipped phases 3 to 7."
+      }
+    },
+    "week1Send": {
+      "asOf": "2026-03-16",
+      "builderNote": "Numbers from Cruz's own week-1 report to the client. Reply counts are left out on purpose: Cruz's email and the report disagree, so no reply figure is shown anywhere.",
+      "prospectsContacted": {
+        "value": 426,
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "basis": "Cruz's week-1 report to the client"
+      },
+      "sendingDomains": {
+        "value": 6,
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "basis": "Cruz's week-1 report to the client"
+      },
+      "inboxes": {
+        "value": 18,
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "basis": "Cruz's week-1 report to the client"
+      },
+      "meetingsBooked": {
+        "value": 0,
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "basis": "Cruz's week-1 email and report agree on this"
+      },
+      "statesTargeted": {
+        "value": 2,
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "basis": "Cruz's week-1 report to the client"
+      },
+      "emailsPerLead": {
+        "value": 3,
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "basis": "sequence in the week-1 report: up to 3 emails, on day 0, day 2 and day 5"
+      }
+    },
+    "outcome": {
+      "asOf": "2026-04-10",
+      "deals": {
+        "value": 0,
+        "tag": "VERIFIED",
+        "asOf": "2026-04-10",
+        "basis": "the client's own email"
+      },
+      "salesConversations": {
+        "value": 0,
+        "tag": "VERIFIED",
+        "asOf": "2026-04-10",
+        "basis": "the client's own email"
+      },
+      "builderNote": "No deals or conversations by Apr 10, 2026, in the client's own words. The quote itself is not stored here; quotes are Cruz's call."
+    },
+    "end": {
+      "date": "2026-05-28",
+      "tag": "VERIFIED",
+      "builderNote": "Cruz ended his cold-email work on May 27; the client wrapped up the project on May 28."
+    },
+    "rules": [
+      "Never imply that the businesses on the lead lists were clients.",
+      "No lead data, no client-branded tools, no reply rate."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "Which of the nine phases did you design yourself, and which came from the template you started from?"
+      },
+      {
+        "field": "altText",
+        "value": null,
+        "question": "How would you describe the phase strip to someone who cannot see it?"
+      }
+    ]
+  },
+  "sources": [
+    "The nine phase scripts and the orchestrator of the cold-email pipeline (names and docstrings only)",
+    "Cruz's week-1 campaign report to the client, Mar 16, 2026",
+    "Checked company list, Oct 8, 2026 (dates, tags and the Apr 10 outcome)",
+    "Portfolio plan, Oct 8, 2026"
+  ]
+}

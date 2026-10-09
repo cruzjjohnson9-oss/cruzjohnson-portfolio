@@ -1,0 +1,106 @@
+{
+  "slug": "recapture",
+  "kind": "funnel",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "campaign": {
+      "launched": {
+        "date": "2026-05-05",
+        "tag": "VERIFIED",
+        "basis": "checked company list (campaign dates from email records)"
+      },
+      "snapshot": {
+        "date": "2026-05-12",
+        "builderNote": "One week after launch. Totals through the end are not on record."
+      }
+    },
+    "funnel": [
+      {
+        "stage": "leadsLoaded",
+        "workingLabel": "Leads loaded",
+        "value": 5094,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "basis": "Cruz's report to the client"
+      },
+      {
+        "stage": "contacted",
+        "workingLabel": "Leads contacted",
+        "value": 193,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "basis": "Cruz's report to the client"
+      },
+      {
+        "stage": "emailsSent",
+        "workingLabel": "Emails sent",
+        "value": 504,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "basis": "Cruz's report to the client",
+        "builderNote": "Counts every sequence step sent to the contacted leads, so it is larger than the contacted count. Draw it as volume, not as a narrower funnel step."
+      },
+      {
+        "stage": "replies",
+        "workingLabel": "Replies",
+        "value": 1,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "basis": "Cruz's report to the client",
+        "builderNote": "The one reply turned out to be a support-desk auto-responder (Cruz's follow-up report, May 13)."
+      },
+      {
+        "stage": "repliesFromAPerson",
+        "workingLabel": "Replies from a person",
+        "value": 0,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-13",
+        "basis": "Cruz's follow-up report to the client"
+      }
+    ],
+    "alsoReported": {
+      "autoRepliesAndOutOfOffice": {
+        "value": 7,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "basis": "Cruz's report to the client"
+      },
+      "bounces": {
+        "value": 0,
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "basis": "Cruz's report to the client"
+      }
+    },
+    "end": {
+      "decided": "2026-05-27",
+      "stopped": "2026-06-05",
+      "tag": "VERIFIED",
+      "basis": "the client's email of May 27, 2026",
+      "builderNote": "Cruz proposed ending the campaigns on May 27 because the results were not there; the client agreed, and the campaigns ran through Jun 5."
+    },
+    "finalTotals": null,
+    "finalTotalsNote": "Not on record. An export from the sending platform would be needed.",
+    "rules": [
+      "No lead lists, no client-branded pages, and no figure from the client's own platform."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "504 emails, one reply, and it was an auto-responder. What do you think went wrong?"
+      },
+      {
+        "field": "altText",
+        "value": null,
+        "question": "How would you describe this funnel to someone who cannot see it?"
+      }
+    ]
+  },
+  "sources": [
+    "Cruz's campaign reports to the client, May 12 and 13, 2026",
+    "The client's email of May 27, 2026 (the end date and the reason only)",
+    "Checked company list, Oct 8, 2026"
+  ]
+}

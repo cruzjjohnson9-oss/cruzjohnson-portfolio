@@ -1,0 +1,216 @@
+{
+  "slug": "drawing-from-the-well",
+  "kind": "privacy-pipeline",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "status": "free pilot; never ran on a real session; never deployed",
+    "stages": {
+      "tag": "VERIFIED",
+      "asOf": "2026-08-06",
+      "basis": "the pipeline's step table and status chain in its code, last commit Aug 6, 2026",
+      "steps": [
+        {
+          "order": 1,
+          "step": "transcript",
+          "status": "transcript",
+          "workingLabel": "Fetch the transcript",
+          "builderNote": "Pulled from the video platform's cloud. The pipeline keeps the real-name transcript in memory only, never on its own disk or in its database, so a resumed run fetches it again."
+        },
+        {
+          "order": 2,
+          "step": "match",
+          "status": null,
+          "workingLabel": "Match the client",
+          "builderNote": "Matches the session to a client on the coach's roster. If unsure it parks the session for a person. It never guesses."
+        },
+        {
+          "order": 3,
+          "step": "doc_append",
+          "status": "doc_appended",
+          "workingLabel": "Real-name record to the coach's own Doc",
+          "builderNote": "Runs before any analysis on purpose, so the named record survives any later outage."
+        },
+        {
+          "order": 4,
+          "step": "analyze",
+          "status": "analyzed",
+          "workingLabel": "Anonymize, audit gate, then AI analysis",
+          "builderNote": "See gate. Only anonymized text reaches the analysis model."
+        },
+        {
+          "order": 5,
+          "step": "notion",
+          "status": "notion_created",
+          "workingLabel": "Notion page with initials only"
+        },
+        {
+          "order": 6,
+          "step": "draft",
+          "status": "draft_created",
+          "workingLabel": "Follow-up email draft, never sent"
+        },
+        {
+          "order": 7,
+          "step": "finalize",
+          "status": "done",
+          "workingLabel": "Done"
+        }
+      ],
+      "statusChain": [
+        "received",
+        "transcript",
+        "doc_appended",
+        "analyzed",
+        "notion_created",
+        "draft_created",
+        "done"
+      ],
+      "parkedStates": [
+        "needs_client",
+        "error:<step>",
+        "error:audit_gate"
+      ],
+      "recovery": {
+        "sweepEveryMinutes": 15,
+        "resumesFrom": "the last completed step",
+        "maxAttempts": 6,
+        "backoff": "exponential, starting at 5 minutes, capped at 120 minutes",
+        "staleLockMinutes": 30,
+        "tag": "VERIFIED",
+        "asOf": "2026-08-06",
+        "basis": "pipeline code defaults"
+      }
+    },
+    "gate": {
+      "tag": "VERIFIED",
+      "asOf": "2026-08-06",
+      "basis": "the anonymizer, the audit gate and their tests",
+      "order": [
+        {
+          "id": "normalize",
+          "workingLabel": "Strip invisible characters",
+          "builderNote": "Zero-width characters and soft hyphens are removed and odd spaces folded before any matching."
+        },
+        {
+          "id": "anonymize",
+          "workingLabel": "Roster anonymizer",
+          "builderNote": "Speaker labels become Coach and Client; emails, links and phone numbers become placeholders; every roster name, nickname and speech-to-text variant becomes the client's initials; family names, company and place keywords become numbered placeholders. Longest match first, word-boundary and possessive aware. No AI involved."
+        },
+        {
+          "id": "audit-gate",
+          "workingLabel": "Audit gate",
+          "builderNote": "Re-scans the anonymized text for every roster name before any AI call. One survivor stops the run and parks the session at error:audit_gate; nothing is sent. A roster fix plus the 15-minute sweep recovers it."
+        },
+        {
+          "id": "ai-scrub",
+          "workingLabel": "AI scrub for names not on the roster",
+          "builderNote": "Best effort. A model only points at strings; code does the removal. This step does see text that may hold off-roster names."
+        },
+        {
+          "id": "analysis",
+          "workingLabel": "AI analysis on anonymized text"
+        }
+      ],
+      "honestLimits": {
+        "offRosterNamesCanReachTheScrubModel": true,
+        "documentedResidualRisks": {
+          "value": 4,
+          "tag": "VERIFIED",
+          "asOf": "2026-08-06",
+          "basis": "the anonymizer limits document; each risk is pinned by a test marked expected to fail"
+        }
+      }
+    },
+    "redTeamCases": {
+      "invented": true,
+      "builderNote": "Three attack cases the tests catch, rewritten with an invented roster. The real tests use other made-up names. inputShown marks the invisible character so a reader can see it; input holds the real character.",
+      "inventedRoster": [
+        {
+          "fullName": "Tessa Grant",
+          "initials": "TG",
+          "invented": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "zero-width-space",
+          "attack": "A zero-width space hidden inside a first name",
+          "input": "Then Tes\u200bsa spoke up.",
+          "inputShown": "Then Tes[zero-width space]sa spoke up.",
+          "expected": "Then TG spoke up.",
+          "caughtBy": "normalize, then the anonymizer; the gate passes clean",
+          "realTest": "test_zero_width_char_inside_name",
+          "invented": true
+        },
+        {
+          "id": "soft-hyphen",
+          "attack": "A soft hyphen hidden inside a first name",
+          "input": "Tes\u00adsa joined late.",
+          "inputShown": "Tes[soft hyphen]sa joined late.",
+          "expected": "TG joined late.",
+          "caughtBy": "normalize, then the anonymizer; the gate passes clean",
+          "realTest": "test_zero_width_char_inside_name (soft hyphen case)",
+          "invented": true
+        },
+        {
+          "id": "run-together-name",
+          "attack": "Speech-to-text glues first and last name into one word",
+          "input": "talked to TessaGrant yesterday",
+          "inputShown": "talked to TessaGrant yesterday",
+          "expected": "The audit gate stops the run before any AI call; the session parks at error:audit_gate.",
+          "caughtBy": "the audit gate",
+          "realTest": "test_runtogether_onroster_fusion_hard_stops",
+          "invented": true
+        }
+      ]
+    },
+    "counts": {
+      "testFunctions": {
+        "value": 244,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "test functions in the tracked test files at the last commit"
+      },
+      "testFiles": {
+        "value": 14,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "tracked test files that hold test functions (4 of them red-team suites)"
+      },
+      "commits": {
+        "value": 15,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "git history, Jul 14 to Aug 6, 2026"
+      },
+      "realSessionsRun": {
+        "value": 0,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "never ran on a real session or deployed"
+      }
+    },
+    "rules": [
+      "Never say delivered, live or paid.",
+      "No anonymized notes or any output from the coach's sessions."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "What did the audit gate do, and which leak was hardest to stop?"
+      },
+      {
+        "field": "whyFree",
+        "value": null,
+        "question": "Why did you build it for free, and why did it never run on a real session?"
+      }
+    ]
+  },
+  "sources": [
+    "The pilot's code: step table, status chain, anonymizer, audit gate and test files (structure and counts only)",
+    "The pilot's anonymizer limits document",
+    "Checked company list and Academy briefing, Oct 8, 2026"
+  ]
+}

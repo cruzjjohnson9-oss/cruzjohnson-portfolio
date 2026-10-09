@@ -1,0 +1,1290 @@
+{
+  "schemaVersion": 1,
+  "schemaDoc": "data/SCHEMA.md",
+  "asOf": "2026-10-08",
+  "owner": "Cruz Johnson",
+  "currency": "USD",
+  "tagDefinitions": {
+    "VERIFIED": "A primary record backs it: a Stripe, Shopify or bank record, a signed agreement, the client's own email, code, a file or a log.",
+    "CLAIMED": "Cruz said it, or it comes from his own report or notes. No primary record yet.",
+    "INFERRED": "A reading of a pattern in primary records, such as a payout that fits a known price."
+  },
+  "totals": {
+    "asOf": "2026-10-08",
+    "allTimeGross": 10370,
+    "allTimeGrossApprox": true,
+    "allTimeGrossTag": "CLAIMED",
+    "allTimeGrossBasis": "Cruz's figure as of Oct 8 2026: about $9,870 gross from his Stripe dashboard (stripeGrossClaimed, CLAIMED) plus one $500 paper check outside Stripe (checksOutsideStripe, CLAIMED). Gross and all-time: before card fees, tool costs and a sales partner's share. The records rebuild it as $10,319 (stripeGrossRebuilt plus the check); the $51 difference stays open until the Stripe export. The pending October payment is not in it.",
+    "stripeGrossClaimed": {
+      "amount": 9870,
+      "approx": true,
+      "tag": "CLAIMED",
+      "basis": "Cruz's reading of his Stripe dashboard, Oct 8 2026."
+    },
+    "stripeGrossRebuilt": {
+      "amount": 9819,
+      "approx": true,
+      "tag": "INFERRED",
+      "basis": "The sum of every Stripe payment in nodes with countsInTotal true, plus the unattributed charge. Each charge is rebuilt from a verified payout at Stripe's standard fees, except the three coaching-company charges, whose split is an estimate fitted to Cruz's $3,200."
+    },
+    "stripeNetVerified": 9514.42,
+    "stripeNetVerifiedBasis": "17 Stripe payout emails, Feb 2 to Sep 16 2026, each re-opened Oct 8 2026 (listed in stripePayouts). No payout and no failed-payout notice since Sep 16. The payout bank account changed Oct 4 2026.",
+    "checksOutsideStripe": 500,
+    "checksOutsideStripeTag": "CLAIMED",
+    "checksOutsideStripeBasis": "One paper check from Famous Amos Tacos (Cruz, Oct 8 2026). Its date and a deposit record are not on file (Q7). It is also in that node's payments.",
+    "gap": {
+      "amount": 51,
+      "approx": true,
+      "tag": "INFERRED",
+      "basis": "stripeGrossClaimed minus stripeGrossRebuilt. Rounding in the inferred charges, a refund, or a charge since Sep 16 still sitting in the Stripe balance. The Stripe all-time payments export settles it (Q4)."
+    },
+    "pending": [
+      {
+        "slug": "executive-coach-back-office",
+        "amount": 500,
+        "expectedDate": "2026-10-12",
+        "dateApprox": true,
+        "method": "stripe-payment-link",
+        "tag": "CLAIMED",
+        "status": "Expected, not received as of 2026-10-08. The September payment came through a Stripe payment link; confirm the method when this one lands.",
+        "rule": "Count it only after Cruz confirms it landed (Q5). Then follow 'When the October payment lands' in data/SCHEMA.md."
+      }
+    ],
+    "unattributed": [
+      {
+        "date": "2026-04-02",
+        "dateApprox": true,
+        "amount": 150,
+        "amountApprox": true,
+        "method": "stripe-payment-link",
+        "tag": "INFERRED",
+        "basis": "Inside the Apr 6 2026 payout ($1,601.49 net) together with the Recapture setup fee: $1,500 plus about $150, each at standard card fees, nets within 6 cents of that payout. A payment link created in that window was never emailed. Payer unknown. Cruz confirmed Oct 8 2026 that the earlier guesses were not clients, so it stays an unattributed ledger line. Never attach it to a company or a person."
+      }
+    ],
+    "notSubtracted": [
+      {
+        "item": "Stripe card fees",
+        "amount": 304.58,
+        "approx": true,
+        "tag": "INFERRED",
+        "basis": "stripeGrossRebuilt minus stripeNetVerified."
+      },
+      {
+        "item": "Payouts to a sales partner by PayPal, Apr 16 to May 17 2026",
+        "amount": 850.71,
+        "approx": false,
+        "tag": "VERIFIED",
+        "basis": "PayPal receipts. A share of deals, not a refund. The total is gross, not profit."
+      },
+      {
+        "item": "Tool and hosting costs",
+        "amount": null,
+        "approx": null,
+        "tag": null,
+        "basis": "Not totaled anywhere."
+      }
+    ],
+    "notCounted": [
+      {
+        "item": "Sock Stop sales, 2022",
+        "amount": 112.17,
+        "tag": "VERIFIED",
+        "basis": "Paid out after refunds ($158.37 charged). A separate venture before Brightwood AI; it lives on the origin-2022 node."
+      },
+      {
+        "item": "A personal PC sale",
+        "amount": 400,
+        "tag": "CLAIMED",
+        "basis": "Personal, not business. An April 2026 pitch deck counted it inside a revenue figure; never reuse that figure."
+      },
+      {
+        "item": "Vendor refunds to the bank, Feb 24 ($54) and Apr 17 2026 ($72)",
+        "amount": 126,
+        "tag": "VERIFIED",
+        "basis": "Refunds from a vendor, not revenue."
+      },
+      {
+        "item": "A hand-made mock Stripe dashboard (Mar 31 2026), projection rows in old CRM pages, and seed data in an old finance tool",
+        "amount": null,
+        "tag": null,
+        "basis": "Made up or projected. Never use any number from them."
+      }
+    ],
+    "stripePayouts": [
+      { "date": "2026-02-02", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "VERIFIED", "note": "The Jan 26 $35 charge (Stripe payment notification)." },
+      { "date": "2026-02-19", "net": 966.70, "attributedTo": ["evolv"], "attributionTag": "VERIFIED", "note": "The $1,000 invoice paid Feb 17; matches Stripe fees exactly." },
+      { "date": "2026-03-02", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-03-30", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-04-06", "net": 1601.49, "attributedTo": ["recapture", "unattributed"], "attributionTag": "INFERRED", "note": "The $1,500 Recapture setup plus about $150 from an unknown payer." },
+      { "date": "2026-04-17", "net": 289.63, "attributedTo": ["royal-coaching-colorado"], "attributionTag": "INFERRED", "note": "Fits the at-cost build link sent Apr 10." },
+      { "date": "2026-04-29", "net": 33.68, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-05-06", "net": 374.45, "attributedTo": ["recapture"], "attributionTag": "CLAIMED", "note": "Fits one $389 month; Cruz attributed it on May 17 2026." },
+      { "date": "2026-05-14", "net": 2049.83, "attributedTo": ["coaching-company"], "attributionTag": "INFERRED", "note": "The $2,000 setup plus about $110 above base; Cruz identified it as this setup fee on May 17 2026." },
+      { "date": "2026-05-28", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-06-15", "net": 528.83, "attributedTo": ["coaching-company"], "attributionTag": "INFERRED", "note": "The first $500 month plus about $45." },
+      { "date": "2026-06-30", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-07-15", "net": 528.83, "attributedTo": ["coaching-company"], "attributionTag": "INFERRED", "note": "The second $500 month plus about $45." },
+      { "date": "2026-07-29", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-08-12", "net": 2426.23, "attributedTo": ["executive-coach-back-office"], "attributionTag": "VERIFIED", "note": "The $2,500 setup paid Aug 10." },
+      { "date": "2026-08-28", "net": 33.43, "attributedTo": ["core-soccer-tech"], "attributionTag": "INFERRED", "note": null },
+      { "date": "2026-09-16", "net": 480.74, "attributedTo": ["executive-coach-back-office"], "attributionTag": "VERIFIED", "note": "The first $500 month, paid Sep 14; verified by timing and confirmed by Cruz." }
+    ],
+    "byMonth": [
+      {
+        "month": "2026-01",
+        "grossIn": 35,
+        "approx": false,
+        "tags": ["VERIFIED"],
+        "items": [
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "VERIFIED" }
+        ],
+        "runningTotal": 35,
+        "runningTotalApprox": false,
+        "note": null
+      },
+      {
+        "month": "2026-02",
+        "grossIn": 1035,
+        "approx": false,
+        "tags": ["VERIFIED", "INFERRED"],
+        "items": [
+          { "slug": "evolv", "amount": 1000, "tag": "VERIFIED" },
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" }
+        ],
+        "runningTotal": 1070,
+        "runningTotalApprox": false,
+        "note": null
+      },
+      {
+        "month": "2026-03",
+        "grossIn": 35,
+        "approx": false,
+        "tags": ["INFERRED"],
+        "items": [
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" }
+        ],
+        "runningTotal": 1105,
+        "runningTotalApprox": false,
+        "note": null
+      },
+      {
+        "month": "2026-04",
+        "grossIn": 2485,
+        "approx": true,
+        "tags": ["VERIFIED", "INFERRED", "CLAIMED"],
+        "items": [
+          { "slug": "recapture", "amount": 1500, "tag": "VERIFIED" },
+          { "slug": "unattributed", "amount": 150, "tag": "INFERRED" },
+          { "slug": "royal-coaching-colorado", "amount": 300, "tag": "INFERRED" },
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" },
+          { "slug": "famous-amos-tacos", "amount": 500, "tag": "CLAIMED" }
+        ],
+        "runningTotal": 3590,
+        "runningTotalApprox": true,
+        "note": "Includes the $500 paper check, placed in April by assumption: its date is not on record."
+      },
+      {
+        "month": "2026-05",
+        "grossIn": 2534,
+        "approx": true,
+        "tags": ["INFERRED", "CLAIMED"],
+        "items": [
+          { "slug": "coaching-company", "amount": 2110, "tag": "INFERRED" },
+          { "slug": "recapture", "amount": 389, "tag": "CLAIMED" },
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" }
+        ],
+        "runningTotal": 6124,
+        "runningTotalApprox": true,
+        "note": null
+      },
+      {
+        "month": "2026-06",
+        "grossIn": 580,
+        "approx": true,
+        "tags": ["INFERRED"],
+        "items": [
+          { "slug": "coaching-company", "amount": 545, "tag": "INFERRED" },
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" }
+        ],
+        "runningTotal": 6704,
+        "runningTotalApprox": true,
+        "note": null
+      },
+      {
+        "month": "2026-07",
+        "grossIn": 580,
+        "approx": true,
+        "tags": ["INFERRED"],
+        "items": [
+          { "slug": "coaching-company", "amount": 545, "tag": "INFERRED" },
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" }
+        ],
+        "runningTotal": 7284,
+        "runningTotalApprox": true,
+        "note": null
+      },
+      {
+        "month": "2026-08",
+        "grossIn": 2535,
+        "approx": false,
+        "tags": ["VERIFIED", "INFERRED"],
+        "items": [
+          { "slug": "executive-coach-back-office", "amount": 2500, "tag": "VERIFIED" },
+          { "slug": "core-soccer-tech", "amount": 35, "tag": "INFERRED" }
+        ],
+        "runningTotal": 9819,
+        "runningTotalApprox": true,
+        "note": null
+      },
+      {
+        "month": "2026-09",
+        "grossIn": 500,
+        "approx": false,
+        "tags": ["VERIFIED"],
+        "items": [
+          { "slug": "executive-coach-back-office", "amount": 500, "tag": "VERIFIED" }
+        ],
+        "runningTotal": 10319,
+        "runningTotalApprox": true,
+        "note": null
+      },
+      {
+        "month": "2026-10",
+        "grossIn": 0,
+        "approx": false,
+        "tags": [],
+        "items": [],
+        "runningTotal": 10319,
+        "runningTotalApprox": true,
+        "note": "Through Oct 8 only. The pending $500, expected about Oct 12, is not included."
+      }
+    ],
+    "openQuestions": [
+      "The Stripe all-time payments export, and a look at the Stripe balance for anything charged since Sep 16 2026 (Q4).",
+      "The date of the paper check and a photo or deposit record of it (Q7).",
+      "Who paid the unattributed charge of about $150 around Apr 2 2026. No question is open for it yet; it stays unattributed until Cruz names a payer that is a client."
+    ]
+  },
+  "lanes": [
+    {
+      "id": "milestone",
+      "order": 1,
+      "workingName": "Milestones",
+      "holds": "One-line ticks: the founding, a pitch night, a finalist slot and a submitted proposal. A thin row."
+    },
+    {
+      "id": "paid",
+      "order": 2,
+      "workingName": "Paid clients",
+      "holds": "Clients who paid Brightwood AI a setup fee, a monthly fee or both."
+    },
+    {
+      "id": "pilot",
+      "order": 3,
+      "workingName": "Pilots and prototypes",
+      "holds": "A build charged at cost, a free pilot and a prototype that never ran."
+    },
+    {
+      "id": "session",
+      "order": 4,
+      "workingName": "Sessions",
+      "holds": "Free live webinars Cruz taught."
+    },
+    {
+      "id": "origin",
+      "order": 5,
+      "workingName": "First stores",
+      "holds": "Cruz's own online stores, 2022 to 2023, before Brightwood AI. One collapsed segment at the far left of the axis, behind an axis break."
+    }
+  ],
+  "nodes": [
+    {
+      "slug": "origin-2022",
+      "lane": "origin",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "First stores: Sock Stop, Sureal Designs, Index Wellness, Shot Clock Apparel",
+      "anonLabel": "My first online stores",
+      "industry": "Online retail: Cruz's own Shopify stores (socks, basketball apparel, a wellness product)",
+      "start": "2022-07",
+      "end": "2023-02",
+      "status": "ended",
+      "countsInTotal": false,
+      "related": [],
+      "facts": [
+        "Four of Cruz's own Shopify stores from age 13 to 14, before Brightwood AI. One collapsed node at the far left of the timeline; the page never opens on it.",
+        "Sock Stop: live by Jul 21 2022. 9 orders across three Shopify Payments payouts (Jul 26, Aug 16 and Aug 26 2022): $158.37 charged, $46.20 refunded, $112.17 paid out (VERIFIED, Shopify emails). Payouts paused Oct 22 2022 (VERIFIED).",
+        "Sock Stop promotion: Cruz pitched review channels, sent free pairs to a TikTok creator and arranged to pay for promo videos, Jul to Aug 2022 (VERIFIED, his own emails).",
+        "Sureal Designs: a Shopify trial opened Jul 25 2022 and closed Jul 31 2022 (VERIFIED). Product unknown. No sales.",
+        "Index Wellness: storefront opened Oct 5 2022 for a migraine-relief product. In Dec 2022 Cruz pitched TikTok creators a free product and 30% of sales. Store closed Jan 17 2023 (VERIFIED). No sales on record.",
+        "Shot Clock Apparel: print-on-demand basketball tees listed at $29.99. Storefront opened Nov 19 2022; product pages saved Nov 24 to 25 2022; frozen Feb 14 2023 after $1 Shopify charges failed from Jan 17 2023 (VERIFIED). No orders or payouts on record.",
+        "The saved Shot Clock pages hold Cruz's own 2022 About text. It is his writing; he decides whether to use it.",
+        "Not part of the Brightwood AI total."
+      ],
+      "guardrails": [
+        "Sock Stop's year is 2022 (Shopify records). Never 2019 and never a COVID story.",
+        "Never $500 for Sock Stop: no record supports it. Any figure comes from this node's data and only after Cruz answers Q10.",
+        "Shot Clock 'designed and sold' is CLAIMED: no sale is on record."
+      ],
+      "openQuestions": [
+        "Show a Sock Stop figure at all? If so, $112.17 paid out or $158.37 charged? Did Shot Clock Apparel, Index Wellness or Sureal Designs sell anything? (Q10)",
+        "If Cruz wants the two saved Shot Clock product pages shown, he exports them as images."
+      ],
+      "pricing": {
+        "model": "retail",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2022-11-25",
+        "notes": "Own stores selling at retail. Shot Clock Apparel tees were listed at $29.99 (saved store pages). Sock prices unknown."
+      },
+      "payments": [
+        { "date": "2022-07-26", "dateApprox": false, "amount": 52.21, "amountApprox": false, "method": "shopify-payout", "tag": "VERIFIED", "basis": "6 orders: $98.41 charged, $46.20 refunded. The amount is what was paid out." },
+        { "date": "2022-08-16", "dateApprox": false, "amount": 17.86, "amountApprox": false, "method": "shopify-payout", "tag": "VERIFIED", "basis": "1 order. The amount is what was paid out." },
+        { "date": "2022-08-26", "dateApprox": false, "amount": 42.10, "amountApprox": false, "method": "shopify-payout", "tag": "VERIFIED", "basis": "2 orders. The amount is what was paid out." }
+      ],
+      "ltvToDate": {
+        "amount": 112.17,
+        "approx": false,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "Sock Stop: $158.37 charged across 9 orders, $46.20 refunded, $112.17 paid out in three Shopify payouts (2022). No money on record for the other three stores. Outside the Brightwood AI total."
+      },
+      "oneNumber": {
+        "value": 9,
+        "label": "orders through Sock Stop, Jul 26 to Aug 26 2022",
+        "tag": "VERIFIED",
+        "asOf": "2022-08-26",
+        "note": "From the three Shopify Payments payout emails. Hidden until Cruz answers Q10."
+      },
+      "visual": {
+        "kind": "store-list",
+        "dataFile": "data/visuals/origin-2022.json",
+        "notes": "The four stores in date order, with what each was and its key dates. Sock Stop's sales figures and the Shot Clock tee price stay hidden until Cruz answers Q10. The two saved Shot Clock product pages can join later as images, only if Cruz exports them. Never screenshots of payout emails."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "off", "money": "off" }
+    },
+    {
+      "slug": "founded",
+      "lane": "milestone",
+      "tier": "tick",
+      "nameMode": "company",
+      "companyName": "Brightwood AI founded",
+      "anonLabel": "Brightwood AI founded",
+      "industry": "AI systems for coaching practices (earlier: workflow and cold-email builds for small businesses)",
+      "start": "2025-09",
+      "end": null,
+      "status": "milestone",
+      "countsInTotal": false,
+      "related": [],
+      "facts": [
+        "Brightwood AI is Cruz's own company. Today it builds AI systems for coaching practices; before that it did workflow and cold-email builds for small businesses.",
+        "Founding month: Sep 2025 in Cruz's credentials file (CLAIMED); one earlier application form said Aug 2025. The earliest business document on record was created Sep 10 2025 (VERIFIED).",
+        "Sep to Nov 2025: pitch documents for AI receptionists for local service businesses. No client came from that phase, and the Sep 10 2025 case study was a generic example with no real client behind it.",
+        "Make.com account opened Nov 7 2025; first client call Dec 9 2025; Stripe invoicing in use by Jan 16 2026 (VERIFIED).",
+        "Cruz builds with AI coding tools (Claude Code), and the builds lean on integrations. How he works goes on the site in his words."
+      ],
+      "guardrails": [
+        "Never add a legal-entity suffix to the company name.",
+        "Never present the Sep 10 2025 case study, or any AI-receptionist pitch, as client work."
+      ],
+      "openQuestions": [
+        "Which founding month does Cruz use: Sep 2025 or Aug 2025?"
+      ],
+      "pricing": {
+        "model": "none",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": null,
+        "asOf": null,
+        "notes": null
+      },
+      "payments": [],
+      "ltvToDate": null,
+      "oneNumber": null,
+      "visual": {
+        "kind": "none",
+        "dataFile": null,
+        "notes": null
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "core-soccer-tech",
+      "lane": "paid",
+      "tier": "feature",
+      "nameMode": "company",
+      "companyName": "Core Soccer Tech",
+      "anonLabel": "A youth soccer facility in the Denver area",
+      "industry": "Youth indoor soccer training and party venue",
+      "start": "2025-12-09",
+      "end": "2026-08",
+      "status": "ended",
+      "countsInTotal": true,
+      "related": [],
+      "facts": [
+        "First paying client: first charge Jan 26 2026 (VERIFIED). Deep page.",
+        "Dates: discovery call Dec 9 2025, onboarding Dec 16, update call Dec 23 (VERIFIED, calendar). The first workflow file was saved the morning of Dec 9, before the discovery call (VERIFIED, file time).",
+        "Built: an n8n agent on the venue's Outlook inbox for birthday and team party inquiries. It parses the web form, looks the customer up in a sheet, uses an AI step (GPT-4o-mini) to pull the party details and checks Acuity availability. Then it drafts a priced reply with a deposit link and places a calendar hold, or drafts other times, or asks for missing details. Everything is logged to a sheet. Drafts only; staff send them.",
+        "120 saved versions of the workflow, Dec 9 2025 to Feb 3 2026: 118 in Downloads, 2 on the Desktop (VERIFIED, file listing Oct 8 2026). Counted: workflow exports n8n can open. Not counted: the seven knowledge-base generator files from Dec 10 2025, and four files from Dec 9 and Dec 18 2025 that are not valid workflow files. The checked company list said 119; the visual extraction found one file it had missed. Node count, sticky notes included: 24 at the first save (13 working steps), 10 on Dec 20, 54 on Dec 21 (44 steps), 34 in the final file (33 working steps and 1 sticky note).",
+        "The final file carries a 'V35 - CLEAN REBUILD' note listing four fixes: the email taken from the form body, time parsing, existing holds, and saving every form field.",
+        "Seven voice-receptionist knowledge-base generator files were saved Dec 10 2025, one of them naming the client's website (VERIFIED, files). They point to a first idea of a voice receptionist before the email system. The why is Cruz's to tell.",
+        "The general manager reviewed real drafts from Jan 26 to Mar 1 2026. Her feedback and the misses are on record on Cruz's computer; Cruz describes them in his own words.",
+        "The owner referred one more business owner to Cruz on May 8 2026 (VERIFIED).",
+        "Money: $35 a month, no setup fee. Eight charges, Jan 26 to about Aug 26 2026: the first VERIFIED, seven INFERRED from payouts. Nothing paid out after Aug 28 2026.",
+        "A fellow student joined the first calls in Dec 2025 (sales and operations). No credit until Cruz answers Q12, and never by name."
+      ],
+      "guardrails": [
+        "No customer data, credentials, sheet or calendar ids, or email addresses from the workflow files.",
+        "Never the old website claims about reply speed, zero manual replies or same-day replies: unsupported.",
+        "Never use the owner's video from machine captions.",
+        "No quotes unless Cruz adds them himself."
+      ],
+      "openQuestions": [
+        "Is the system still running, and was anything charged after Aug 28 2026? (Q9)",
+        "How to credit the fellow student on the first calls, if at all. (Q12)"
+      ],
+      "pricing": {
+        "model": "fixed",
+        "setup": 0,
+        "monthly": 35,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2026-01-26",
+        "notes": "Stripe subscription with no setup fee. Cruz priced it low in exchange for a testimonial (CLAIMED)."
+      },
+      "payments": [
+        { "date": "2026-01-26", "dateApprox": false, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "VERIFIED", "basis": "Stripe payment notification for the subscription's first charge; Feb 2 payout $33.43 net." },
+        { "date": "2026-02-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "Mar 2 2026 payout, $33.43 net." },
+        { "date": "2026-03-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "Mar 30 2026 payout, $33.43 net." },
+        { "date": "2026-04-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "Apr 29 2026 payout, $33.68 net." },
+        { "date": "2026-05-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "May 28 2026 payout, $33.43 net." },
+        { "date": "2026-06-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "Jun 30 2026 payout, $33.43 net." },
+        { "date": "2026-07-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "Jul 29 2026 payout, $33.43 net." },
+        { "date": "2026-08-26", "dateApprox": true, "amount": 35, "amountApprox": false, "method": "stripe-subscription", "tag": "INFERRED", "basis": "Aug 28 2026 payout, $33.43 net. The last payout from this client on record." }
+      ],
+      "ltvToDate": {
+        "amount": 280,
+        "approx": true,
+        "tag": "INFERRED",
+        "asOf": "2026-10-08",
+        "basis": "Eight $35 charges, Jan 26 to about Aug 26 2026: the first VERIFIED, seven INFERRED from payouts ($267.69 net across the eight payouts)."
+      },
+      "oneNumber": {
+        "value": 120,
+        "label": "saved versions of the workflow, Dec 9 2025 to Feb 3 2026",
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "note": "File listing on Oct 8 2026 (data/visuals/core-soccer-tech.json): 118 in Downloads and 2 on the Desktop. The checked company list said 119 because it missed one file; the plan's safe wording, more than 100, holds either way. Counted: workflow exports n8n can open. Not counted: the seven knowledge-base generator files from Dec 10 2025, and four files from Dec 9 and Dec 18 2025 that are not valid workflow files."
+      },
+      "visual": {
+        "kind": "workflow-graph",
+        "dataFile": "data/visuals/core-soccer-tech.json",
+        "notes": "Replay one inquiry: the final workflow's 33 working steps (34 nodes with the sticky note) redrawn as SVG at their saved canvas positions with their real step names, lighting up along the file's own connections. Four paths from the file: a priced proposal with a calendar hold, other times, a follow-up asking for missing details, or skip. The replayed inquiry is invented test data and is tagged that way. Plus a version strip: saved exports per day, Dec 9 2025 to Feb 3 2026. The extract holds step names, types, positions and connections only. Static end state with JavaScript off or reduced motion."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "evolv",
+      "lane": "paid",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "EVOLV",
+      "anonLabel": "A payments company",
+      "industry": "Payments and merchant services",
+      "start": "2026-01-13",
+      "end": "2026-05-28",
+      "status": "ended",
+      "countsInTotal": true,
+      "related": [],
+      "facts": [
+        "A payments and merchant services company. Cruz built a cold-email system to find it new merchant customers.",
+        "Dates: first contact by LinkedIn message Jan 13 2026; working session Jan 21; $1,000 paid Feb 17 (VERIFIED); signed co-marketing paperwork returned Mar 9; sending began around Mar 5 to 10; Cruz offered a $389 a month retainer Apr 9 and it was declined Apr 10; Cruz exited May 27; the work wrapped up May 28 (VERIFIED, emails).",
+        "Built: a 9-phase pipeline in code: import leads, filter, verify emails, scrape websites, summarize pages, aggregate, write a relevance line, write back, push to the sending tool (Instantly). A verified list of 3,600 leads, an A/R gap calculator and a URL builder on Netlify, and a plain-English SOP (VERIFIED, code and files). Sending ran from 6 domains and 18 inboxes (CLAIMED, Cruz's week-1 report of Mar 16 2026; no other record).",
+        "Cruz started from an existing n8n template on Jan 8 2026. Which phases are his own is his to say.",
+        "Campaign targets were independent auto repair shops and dental practices in two states. They were prospects, never clients.",
+        "Week 1 (Cruz's report of Mar 16 2026): 426 prospects emailed, 0 meetings (CLAIMED). His two week-1 reports disagree on replies.",
+        "Apr 1 2026: the client caught a false line in a sequence that was already sending (checked company list). A challenge for Cruz to describe.",
+        "Result on record: 0 deals (VERIFIED). The 15% revenue share earned $0 (VERIFIED)."
+      ],
+      "guardrails": [
+        "Only ever EVOLV as the name.",
+        "Never describe it as a payroll company or an insurance company.",
+        "Never imply auto shops or dental practices were Cruz's clients.",
+        "No reply counts or reply rates: the week-1 reports disagree.",
+        "Never state the company's size: the only figure is Cruz's guess.",
+        "No lead data and no client-branded tools in any visual."
+      ],
+      "openQuestions": [
+        "Which phases came from the starting template and which did Cruz build?",
+        "Which week-1 reply count is right? (Neither will be shown.)"
+      ],
+      "pricing": {
+        "model": "fixed",
+        "setup": 1000,
+        "monthly": null,
+        "extras": [
+          { "kind": "revenue-share", "percent": 15, "amount": null, "per": "deal", "note": "Pending signature as of Feb 17 2026. Earned $0." }
+        ],
+        "tag": "VERIFIED",
+        "asOf": "2026-02-17",
+        "notes": "A $1,000 initiation fee plus a 15% revenue share, per the Feb 17 2026 recap email. No monthly fee; the $389 a month retainer offered Apr 9 was declined."
+      },
+      "payments": [
+        { "date": "2026-02-17", "dateApprox": false, "amount": 1000, "amountApprox": false, "method": "stripe-invoice", "tag": "VERIFIED", "basis": "Stripe invoice and payment notifications of Feb 17 2026; the Feb 19 payout of $966.70 net is exactly $1,000 less Stripe fees." }
+      ],
+      "ltvToDate": {
+        "amount": 1000,
+        "approx": false,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "One payment, Feb 17 2026. No monthly payments; the revenue share earned $0."
+      },
+      "oneNumber": {
+        "value": 426,
+        "label": "prospects emailed in the campaign's first week, with 0 meetings booked",
+        "tag": "CLAIMED",
+        "asOf": "2026-03-16",
+        "note": "From Cruz's own week-1 report to the client."
+      },
+      "visual": {
+        "kind": "phase-strip",
+        "dataFile": "data/visuals/evolv.json",
+        "notes": "The 9 phases named from the pipeline scripts, then the week-1 send (426 prospects, CLAIMED; 6 domains and 18 inboxes). No lead data, no reply counts or rates, no client-branded tools."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "farm-prototype",
+      "lane": "pilot",
+      "tier": "node",
+      "nameMode": "anonymous",
+      "companyName": null,
+      "anonLabel": "Prototype content system for a local farm",
+      "industry": "Agriculture (a local farm)",
+      "start": "2026-03-12",
+      "end": "2026-03-16",
+      "status": "prototype",
+      "countsInTotal": true,
+      "related": ["famous-amos-tacos"],
+      "facts": [
+        "A prototype short-form video content system built for a local farm. No contact with the farm is on record. Never name it.",
+        "Dates: first mention Mar 12 2026; built Mar 14 2026; set aside Mar 16 when Cruz moved to a general short-form video pipeline (VERIFIED, file dates).",
+        "Built: 5 directive files and 7 Python scripts, 1,064 lines, in six stages: ingest, transcribe, find clips, generate content, edit, schedule (VERIFIED, folder listing).",
+        "End state: the posting step is a stub, the footage and output folders are empty, there is no git history, and it never ran. 0 videos (VERIFIED).",
+        "Cruz later planned to reuse it for Famous Amos Tacos; that job became a website instead.",
+        "No price and no payment on record."
+      ],
+      "guardrails": [
+        "Never the farm's name, location, photos or website.",
+        "Never imply it ran or produced any content.",
+        "Never call the farm a client."
+      ],
+      "openQuestions": [
+        "Who did Cruz know at the farm, and did anyone there ask for this or see it?"
+      ],
+      "pricing": {
+        "model": "none",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": null,
+        "asOf": null,
+        "notes": "No price stated."
+      },
+      "payments": [],
+      "ltvToDate": {
+        "amount": 0,
+        "approx": false,
+        "tag": "INFERRED",
+        "asOf": "2026-10-08",
+        "basis": "No payment on any record."
+      },
+      "oneNumber": {
+        "value": 0,
+        "label": "videos produced (the pipeline never ran)",
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "note": "Folder listing: posting step stubbed; footage and output folders empty."
+      },
+      "visual": {
+        "kind": "stage-strip",
+        "dataFile": "data/visuals/farm-prototype.json",
+        "notes": "The six stages as built, with the end state shown plainly: posting step stubbed, empty footage and output folders, 0 videos. Never the farm's name or photos, and nothing that suggests content was made."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "epic-pitch-night",
+      "lane": "milestone",
+      "tier": "tick",
+      "nameMode": "company",
+      "companyName": "EPIC Campus pitch night",
+      "anonLabel": "School pitch night",
+      "industry": "Education (a high school business pathway)",
+      "start": "2026-03-16",
+      "end": null,
+      "status": "milestone",
+      "countsInTotal": false,
+      "related": ["recapture", "famous-amos-tacos"],
+      "facts": [
+        "EPIC Campus is Cruz's high school career pathway in business and entrepreneurship. Pitch night was Mar 16 2026.",
+        "Two business owners booked calls with Cruz that evening (VERIFIED, booking confirmations). Both became clients: Recapture and Famous Amos Tacos.",
+        "Placement wording is unresolved; Cruz decides it."
+      ],
+      "guardrails": [
+        "Never claim a win, a prize or a rank."
+      ],
+      "openQuestions": [
+        "Which placement wording, if any, does Cruz use? No record settles it."
+      ],
+      "pricing": {
+        "model": "none",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": null,
+        "asOf": null,
+        "notes": null
+      },
+      "payments": [],
+      "ltvToDate": null,
+      "oneNumber": {
+        "value": 2,
+        "label": "business owners who booked calls with Cruz that evening",
+        "tag": "VERIFIED",
+        "asOf": "2026-03-16",
+        "note": "Both became clients (see related)."
+      },
+      "visual": {
+        "kind": "none",
+        "dataFile": null,
+        "notes": null
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "recapture",
+      "lane": "paid",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "Recapture",
+      "anonLabel": "An e-commerce software company",
+      "industry": "E-commerce software (abandoned-cart recovery for Shopify stores)",
+      "start": "2026-03-16",
+      "end": "2026-06-05",
+      "status": "ended",
+      "countsInTotal": true,
+      "related": ["epic-pitch-night"],
+      "facts": [
+        "An e-commerce software company. Cruz ran a cold-email campaign selling its product to Shopify store owners.",
+        "Dates: met at EPIC pitch night Mar 16 2026; intro call Mar 24; proposal Mar 31; setup paid about Apr 2; the client took over the email copy Apr 30; copy approved May 4; campaign live May 5; on May 27 Cruz proposed ending it as he moved away from cold email, and the client agreed; it ran through Jun 5 (VERIFIED, emails).",
+        "Built: merchant lead lists with a personal line for each store, 24 warmed mailboxes, a 5-email sequence, and an abandoned-cart scorecard page on Netlify (VERIFIED, files).",
+        "First week, to May 12 2026: 5,094 leads loaded, 193 contacted, 504 emails sent, 1 reply, and that reply was an auto-responder; 0 bounces (CLAIMED, Cruz's own reports of May 12 and 13). Final totals to Jun 5 are not on record.",
+        "Money: $1,500 setup about Apr 2 (VERIFIED) and one $389 month about May 4 (attribution CLAIMED). No install fees came due."
+      ],
+      "guardrails": [
+        "The client platform's own lifetime recovery figure belongs to the client. Never present it as Cruz's result.",
+        "The week-one numbers are a snapshot. Never present them as final results.",
+        "No lead files and no link to the live scorecard page.",
+        "Older notes give other monthly prices. Only $389 is right."
+      ],
+      "openQuestions": [
+        "Final campaign totals through Jun 5 2026 (none on record)."
+      ],
+      "pricing": {
+        "model": "fixed",
+        "setup": 1500,
+        "monthly": 389,
+        "extras": [
+          { "kind": "per-install", "percent": null, "amount": 20, "per": "install", "note": "None came due." }
+        ],
+        "tag": "VERIFIED",
+        "asOf": "2026-03-31",
+        "notes": "From the one-page agreement sent Mar 31 2026."
+      },
+      "payments": [
+        { "date": "2026-04-02", "dateApprox": true, "amount": 1500, "amountApprox": false, "method": "stripe-payment-link", "tag": "VERIFIED", "basis": "Setup link sent Mar 31 2026. The Apr 6 payout ($1,601.49 net) fits $1,500 plus the unattributed charge of about $150, within 6 cents. The onboarding-call record on Cruz's computer also supports it." },
+        { "date": "2026-05-04", "dateApprox": true, "amount": 389, "amountApprox": false, "method": "stripe-subscription", "tag": "CLAIMED", "basis": "The May 6 2026 payout of $374.45 net fits one $389 month; the attribution is Cruz's (May 17 2026)." }
+      ],
+      "ltvToDate": {
+        "amount": 1889,
+        "approx": false,
+        "tag": "CLAIMED",
+        "asOf": "2026-10-08",
+        "basis": "$1,500 setup (VERIFIED) plus one $389 month (attribution CLAIMED). The least certain part sets the tag."
+      },
+      "oneNumber": {
+        "value": 504,
+        "label": "emails sent in the campaign's first week, with 1 reply (an auto-responder)",
+        "tag": "CLAIMED",
+        "asOf": "2026-05-12",
+        "note": "From Cruz's own reports to the client, May 12 and 13 2026. A one-week snapshot."
+      },
+      "visual": {
+        "kind": "funnel",
+        "dataFile": "data/visuals/recapture.json",
+        "notes": "A one-week funnel from Cruz's May 12 2026 report: 5,094 leads loaded, 193 contacted, 504 emails sent, 1 reply (an auto-responder). Marked as week one, not final, then the end date Jun 5. No lead files and no scorecard page."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "famous-amos-tacos",
+      "lane": "paid",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "Famous Amos Tacos",
+      "anonLabel": "A Denver food truck",
+      "industry": "Food truck and catering",
+      "start": "2026-03-16",
+      "end": "2026-04-22",
+      "status": "ended",
+      "countsInTotal": true,
+      "related": ["epic-pitch-night", "farm-prototype"],
+      "facts": [
+        "A Denver food truck with a catering truck.",
+        "Dates: met at EPIC pitch night Mar 16 2026; intro call Mar 22; Cruz's plan document Mar 24; a site walkthrough video first viewed Apr 6; photos arrived Apr 10; the owner sent an edit request Apr 22 (VERIFIED). The deal was marked closed by Mar 30 (CLAIMED, Cruz's own CRM page).",
+        "Built: a small business website (VERIFIED by the Apr 6 walkthrough video and the Apr 22 edit request). Cruz's Mar 24 plan also scoped a Google Business Profile setup; whether it was finished is not on record. Never describe it as more than a small website, plus the profile setup only once Cruz confirms it shipped.",
+        "Cruz first planned to reuse the farm content pipeline for the truck. It became a website instead.",
+        "Money: $500 by paper check (CLAIMED, Cruz Oct 8 2026). No $500 deposit appears in the checking export for Jan 8 to May 18 2026, and no hosting charge is on record.",
+        "No measured result."
+      ],
+      "guardrails": [
+        "Always the full company name.",
+        "Never call it a booking platform, a software product or SaaS.",
+        "The check stays CLAIMED until Cruz shows a record.",
+        "No screenshots of the client's site and none of the owner's photos."
+      ],
+      "openQuestions": [
+        "When did the check arrive, where was it deposited, and is there a photo or a bank record? (Q7)",
+        "Is the site still live, does Cruz still host it, and was the $20 a month hosting ever charged? Link it or not? (Q7)",
+        "What shipped: which pages, and was the Google Business Profile setup finished?"
+      ],
+      "pricing": {
+        "model": "fixed",
+        "setup": 500,
+        "monthly": 20,
+        "extras": [],
+        "tag": "CLAIMED",
+        "asOf": "2026-03-30",
+        "notes": "From Cruz's own CRM page (Mar 30 2026). The monthly is a hosting pass-through with no charge on record. Two add-ons were offered and never sold: content at $150 a month and texting at $75 a month."
+      },
+      "payments": [
+        { "date": "2026-04", "dateApprox": true, "amount": 500, "amountApprox": false, "method": "paper-check", "tag": "CLAIMED", "basis": "Cruz, Oct 8 2026. Not collected as of Mar 30 (his CRM page) and the payment call was set for Apr 6, so April is the likeliest month; the real date is not on record. No matching deposit in the checking export for Jan 8 to May 18 2026." }
+      ],
+      "ltvToDate": {
+        "amount": 500,
+        "approx": false,
+        "tag": "CLAIMED",
+        "asOf": "2026-10-08",
+        "basis": "One paper check, date unknown."
+      },
+      "oneNumber": null,
+      "visual": {
+        "kind": "page-map",
+        "dataFile": "data/visuals/famous-amos-tacos.json",
+        "notes": "A map of the site's sections and the Google Business Profile steps, taken from Cruz's Mar 24 plan document, every part marked planned until Cruz confirms what shipped. Nothing copied from the live site; no screenshots and no client photos."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "royal-coaching-colorado",
+      "lane": "pilot",
+      "tier": "feature",
+      "nameMode": "company",
+      "companyName": "Royal Coaching Colorado",
+      "anonLabel": "An executive coach in Colorado",
+      "industry": "Leadership and personal development coaching (a solo coach)",
+      "start": "2026-04-01",
+      "end": "2026-08-16",
+      "status": "ended",
+      "countsInTotal": true,
+      "related": ["drawing-from-the-well", "session-icf-colorado"],
+      "facts": [
+        "Cruz's first coaching platform, for a solo coach in Colorado, charged at cost. Deep page.",
+        "Dates: discovery Apr 1 2026; demo Apr 9; platform live Apr 10 (VERIFIED). Cruz had it suspended Aug 16 2026 with the data intact (VERIFIED: the hosting service was suspended that day on his instruction).",
+        "Built: Flask and Supabase on Render, with a coach dashboard, a client portal, an assistant with 22 tools, a Telegram bot, 39 resources at launch (102 after an import), Zoom recaps, a morning digest, ICF hours sent to a Google Sheet, and a progress PDF. About 15,880 lines of Python in 245 commits, Apr 2 to Jul 21 2026. No automated tests (VERIFIED, repo).",
+        "Daily schedule in the code: 08:00 morning digest, 09:10 follow-ups, an hourly job runner, a memory pass at a quarter past each hour, 18:00 evening wrap-up, 21:00 Zoom sync, and a recap after every finished Zoom call (VERIFIED).",
+        "Silent outage, Jun 16 to Jul 13 2026: 731 runs were logged as successes while the recaps were failing, then Cruz fixed it (VERIFIED, logs). Nothing in Cruz's own words exists on it yet.",
+        "5 written introductions from this coach to other coaches, May 4 to Jun 16 2026 (VERIFIED). What came of the May 4 one is held back until Cruz answers Q15; the local session on the Mac has it. One became the drawing-from-the-well pilot. The Jun 16 one went to the ICF Colorado AI learning group's leader, who had already been in touch with Cruz since Jun 15; the Jul 30 session followed, so the introduction did not cause it.",
+        "Money: about $300 INFERRED from one Apr 17 2026 payout; $0 VERIFIED. A monthly tool-cost link (Jun 12) and a request to cover running costs of about $50 a month (Aug 5) were never paid; Cruz paid the running costs himself.",
+        "Tests per build show the slope: 0 here, 244 test functions on the drawing-from-the-well pilot, 959 tests passing on the executive-coach back office (VERIFIED)."
+      ],
+      "guardrails": [
+        "Never call it a paying client.",
+        "Never any hours figure: none was measured.",
+        "No dashboard screenshots (the dashboard shows the coach's clients), no use of the coach's video, no quotes.",
+        "If this node ever goes anonymous, its label must not be confused with executive-coach-back-office."
+      ],
+      "openQuestions": [
+        "How much was the at-cost invoice sent Apr 10 2026, and was it paid? (Q8)",
+        "What may the referral web show about the May 4 introduction, and may it show how many introductions became paying clients? (Q15)"
+      ],
+      "pricing": {
+        "model": "at-cost",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2026-04-10",
+        "notes": "The build was invoiced at cost through a Stripe payment link on Apr 10 2026; the amount is not in any record. No monthly fee was ever paid."
+      },
+      "payments": [
+        { "date": "2026-04-14", "dateApprox": true, "amount": 300, "amountApprox": true, "method": "stripe-payment-link", "tag": "INFERRED", "basis": "The Apr 17 2026 payout of $289.63 net fits a charge of about $300 for the at-cost link. No receipt on record." }
+      ],
+      "ltvToDate": {
+        "amount": 300,
+        "approx": true,
+        "tag": "INFERRED",
+        "asOf": "2026-10-08",
+        "basis": "One inferred payment; $0 VERIFIED."
+      },
+      "oneNumber": {
+        "value": 5,
+        "label": "written introductions from this coach to other coaches, May 4 to Jun 16 2026",
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "note": "What came of them is in facts. The people introduced are never named."
+      },
+      "visual": {
+        "kind": "schedule-dial",
+        "dataFile": "data/visuals/royal-coaching-colorado.json",
+        "notes": "A 24-hour dial from the scheduler (08:00 digest, 09:10 follow-ups, an hourly runner, a memory pass at a quarter past, 18:00 wrap-up, 21:00 Zoom sync, a recap after each Zoom call), the schedule's change history, an outage strip for Jun 16 to Jul 13 2026 (731 runs logged as success, then the fix) and a referral web of the 5 written introductions by type only, with no links to other nodes; the first one shows nothing, not even its date, and the paying-client count stays hidden, until Q15. No dashboard screenshots and no video."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "cu-nvc-finalist",
+      "lane": "milestone",
+      "tier": "tick",
+      "nameMode": "company",
+      "companyName": "CU Boulder New Venture Challenge, high school finalist",
+      "anonLabel": "University venture challenge finalist",
+      "industry": "Education (a university pitch competition for high school students)",
+      "start": "2026-04-19",
+      "end": null,
+      "status": "milestone",
+      "countsInTotal": false,
+      "related": [],
+      "facts": [
+        "CU Boulder New Venture Challenge, high school track: signed up Jan 14 2026; executive summary Mar 12; final Apr 19 2026.",
+        "Finalist, one of 26 (VERIFIED, email).",
+        "The Mar 12 executive summary overstated the client count. Never reuse it."
+      ],
+      "guardrails": [
+        "Finalist only. Never claim a rank, a prize or a win."
+      ],
+      "openQuestions": [],
+      "pricing": {
+        "model": "none",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": null,
+        "asOf": null,
+        "notes": null
+      },
+      "payments": [],
+      "ltvToDate": null,
+      "oneNumber": {
+        "value": 26,
+        "label": "high school finalists, Cruz one of them",
+        "tag": "VERIFIED",
+        "asOf": "2026-04-19",
+        "note": null
+      },
+      "visual": {
+        "kind": "none",
+        "dataFile": null,
+        "notes": null
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "coaching-company",
+      "lane": "paid",
+      "tier": "node",
+      "nameMode": "anonymous",
+      "companyName": null,
+      "anonLabel": "A leadership coaching company with associate coaches",
+      "industry": "Leadership coaching and consulting",
+      "start": "2026-05-04",
+      "end": "2026-07-14",
+      "status": "ended",
+      "countsInTotal": true,
+      "related": [],
+      "facts": [
+        "A leadership coaching and consulting company with associate coaches. Never named.",
+        "Dates: first contact May 4 2026; intro call May 7; invoice sent May 11; live Jun 16; the client cancelled Jul 14; offboarding Jul 17 (VERIFIED, emails).",
+        "Built: a fork of the first coaching platform, plus a client CRM and pipeline, an associate-coach network, an AI bookkeeper that turns bank and card statements into a profit and loss, a coaching session log, an ICF hours back-fill and a monthly ROI report (VERIFIED, repo). No line or commit counts for this build: they count as size figures here (data/visuals/coaching-company.json).",
+        "Live four weeks before the client cancelled (VERIFIED).",
+        "Money: $2,000 setup and two $500 months, each plus taxes and payment processing fees passed through under the signed agreement. Cruz's figure is $3,200 (CLAIMED, Oct 8 2026); the payouts show $3,000 base plus about $200 above it (INFERRED). Whether the extra is pass-through fees or another payer is uncertain.",
+        "The split of the three payments below is an estimate from the payouts; the three add up to Cruz's $3,200.",
+        "No contact or outreach to this client (Cruz's standing rule)."
+      ],
+      "guardrails": [
+        "Never name the company or the coach, never quote, no screenshots, no walkthrough video.",
+        "No size figures of any kind.",
+        "Nothing that hints at who it is, including who introduced it."
+      ],
+      "openQuestions": [],
+      "pricing": {
+        "model": "fixed",
+        "setup": 2000,
+        "monthly": 500,
+        "extras": [
+          { "kind": "pass-through", "percent": null, "amount": null, "per": "payment", "note": "Applicable taxes and payment processing fees, per the signed agreement." }
+        ],
+        "tag": "VERIFIED",
+        "asOf": "2026-05-11",
+        "notes": "Signed agreement. The monthly fee started 30 days after the setup payment."
+      },
+      "payments": [
+        { "date": "2026-05-12", "dateApprox": true, "amount": 2110, "amountApprox": true, "method": "stripe-payment-link", "tag": "INFERRED", "basis": "The $2,000 setup plus about $110 above base. May 14 2026 payout: $2,049.83 net; Cruz identified it as this setup fee." },
+        { "date": "2026-06-12", "dateApprox": true, "amount": 545, "amountApprox": true, "method": "stripe-subscription", "tag": "INFERRED", "basis": "The first $500 month plus about $45 above base. Jun 15 2026 payout: $528.83 net." },
+        { "date": "2026-07-12", "dateApprox": true, "amount": 545, "amountApprox": true, "method": "stripe-subscription", "tag": "INFERRED", "basis": "The second $500 month plus about $45 above base. Jul 15 2026 payout: $528.83 net." }
+      ],
+      "ltvToDate": {
+        "amount": 3200,
+        "approx": false,
+        "tag": "CLAIMED",
+        "asOf": "2026-10-08",
+        "basis": "Cruz confirmed $3,200 on Oct 8 2026. It matches the records: $3,000 base (setup plus two months) plus about $200 charged above base (INFERRED)."
+      },
+      "oneNumber": {
+        "value": 4,
+        "label": "weeks live before the client cancelled, Jun 16 to Jul 14 2026",
+        "tag": "VERIFIED",
+        "asOf": "2026-07-14",
+        "note": null
+      },
+      "visual": {
+        "kind": "module-diagram",
+        "dataFile": "data/visuals/coaching-company.json",
+        "notes": "Which modules were reused from the first coaching platform and which were new, and a bar for the four live weeks (Jun 16 to Jul 14 2026). No screenshots, no video, nothing that identifies the company."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "drawing-from-the-well",
+      "lane": "pilot",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "Drawing From the Well Coaching",
+      "anonLabel": "A leadership coach (privacy pilot)",
+      "industry": "Leadership coaching",
+      "start": "2026-06-09",
+      "end": "2026-08-13",
+      "status": "prototype",
+      "countsInTotal": true,
+      "related": ["royal-coaching-colorado"],
+      "facts": [
+        "A free privacy pilot for a leadership coach. It never ran on a real session and was never deployed.",
+        "Dates: a written introduction from the Royal Coaching Colorado coach Jun 2 2026; discovery call Jun 9; yes to a free build Jul 1; build call Jul 10; code Jul 14 to Aug 6; Cruz's last update Aug 13 (VERIFIED).",
+        "Built: a privacy-first post-call pipeline. The transcript goes to the coach's own document; a roster-based anonymizer strips names; an audit gate re-scans for every roster name before any AI call; AI answers the coach's questions; a Notion page keeps initials only; a follow-up draft is written and never sent (VERIFIED, repo).",
+        "15 commits and 244 test functions, plus a 273-test battery run on invented clients in mock mode. The tests catch zero-width characters, soft hyphens and run-together names (VERIFIED).",
+        "Free: $0."
+      ],
+      "guardrails": [
+        "Never say delivered, live or paid.",
+        "Never any real or anonymized client notes. Red-team examples use invented names only."
+      ],
+      "openQuestions": [
+        "Short node, one-line tick, or off the timeline? (Q11)"
+      ],
+      "pricing": {
+        "model": "free",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2026-07-01",
+        "notes": "A free pilot build."
+      },
+      "payments": [],
+      "ltvToDate": {
+        "amount": 0,
+        "approx": false,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "Free pilot."
+      },
+      "oneNumber": {
+        "value": 244,
+        "label": "test functions in the pilot's code, over 15 commits",
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "note": "It never ran on a real session."
+      },
+      "visual": {
+        "kind": "privacy-pipeline",
+        "dataFile": "data/visuals/drawing-from-the-well.json",
+        "notes": "The pipeline with its audit gate, and three red-team cases the tests catch (zero-width characters, soft hyphens, run-together names) shown with invented names. Marked as a prototype that never ran."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "session-icf-colorado",
+      "lane": "session",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "ICF Colorado AI learning group",
+      "anonLabel": "A coaching federation AI learning group",
+      "industry": "Professional coaching association (a member learning group)",
+      "start": "2026-07-30",
+      "end": "2026-07-30",
+      "status": "event",
+      "countsInTotal": true,
+      "related": ["royal-coaching-colorado", "executive-coach-back-office", "icf-la-proposal"],
+      "facts": [
+        "A free live webinar Cruz taught for coaches from the ICF Colorado AI learning group on Jul 30 2026.",
+        "How it came about: Cruz was in touch with the group's leader from Jun 15 2026; the Royal Coaching Colorado coach also introduced them in writing on Jun 16, and they spoke that day (VERIFIED).",
+        "Cruz made the session, a 67-page playbook PDF, and the invite and reminder messages (VERIFIED, files). The live recording did not save. A 40-minute re-record from Aug 4 2026 exists; check its opening before any use.",
+        "Outcome: one paying client came from it, the current executive-coach retainer (VERIFIED: that client attended Jul 30, had a discovery call Aug 6 and signed Aug 10).",
+        "A coach who attended later referred Cruz to the ICF Los Angeles accelerator, which led to icf-la-proposal.",
+        "Part of the agenda came from a sales partner. No credit until Cruz answers Q12, and never by name.",
+        "Before the day, a sign-up link broke, texts failed to send, and one reminder wave failed while the laptop was offline. Cruz describes these himself, with no counts."
+      ],
+      "guardrails": [
+        "No sign-up or headcount numbers in any form: no funnel, no chart, no full-room claim.",
+        "Say the AI learning group, never the whole chapter.",
+        "Never imply the chapter co-ran it or that the sessions recur."
+      ],
+      "openQuestions": [
+        "How to credit the sales partner's part of the agenda, if at all. (Q12)"
+      ],
+      "pricing": {
+        "model": "free",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2026-07-30",
+        "notes": "Free to attend."
+      },
+      "payments": [],
+      "ltvToDate": {
+        "amount": 0,
+        "approx": false,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "Free session. The client it brought pays on executive-coach-back-office."
+      },
+      "oneNumber": {
+        "value": 1,
+        "label": "paying client who came from this session: the current executive-coach retainer",
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "note": null
+      },
+      "visual": {
+        "kind": "session-outline",
+        "dataFile": "data/visuals/session-icf-colorado.json",
+        "notes": "The session's date, time, title as found and topic outline, plus the allowed outcome: one paying client came from it. Pages from the 67-page playbook may join later, after a claim check by the local session. No headcounts, no funnel, no attendee names or faces, no recording."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "executive-coach-back-office",
+      "lane": "paid",
+      "tier": "feature",
+      "nameMode": "anonymous",
+      "companyName": null,
+      "anonLabel": "Back office for an executive coach",
+      "industry": "Executive coaching",
+      "start": "2026-08-10",
+      "end": null,
+      "status": "active",
+      "countsInTotal": true,
+      "related": ["session-icf-colorado"],
+      "facts": [
+        "An AI back office for an executive coach. Active retainer. Deep page.",
+        "The services agreement bars naming the client or the client's company, or describing the work publicly, without the client's prior written permission, and keeps the client's business and financial information confidential. No permission will be asked. So the node stays anonymous, with no quotes from the client or the client's staff and no screenshots of the live system, and it stays behind the password in every version of the site.",
+        "Dates: attended the Jul 30 2026 session; discovery call Aug 6; proposal, signature and setup payment Aug 10; first monthly payment Sep 14; client onboarding tested Sep 28 to 30; main deploy Oct 5 2026 (VERIFIED).",
+        "Built: calls filed to the coach's Drive with prep briefs, commitments and testimonial capture; ICF hours logged to the coach's sheet automatically; a newsletter tool in the coach's voice that pushes to the coach's email platform; LinkedIn and Instagram drafts with carousels and reels; new-client onboarding (agreement, deposit invoice, questionnaire, welcome); an assistant over the coach's clients, calendar, CRM and Drive that has no send or delete tools.",
+        "The post-call job runs in checkpointed steps, named in the code: file, analyse, history, brief, record, hours, commitments, testimonials, practice. A job that dies partway resumes at the step that failed, not at the start (VERIFIED, code).",
+        "At the Oct 5 2026 deploy: 380 commits, 39,724 lines, 918 test functions, 959 tests passing (VERIFIED).",
+        "No before-and-after time measurement exists.",
+        "A white-label demo on invented data exists, but it still shows the client's name and program names in places.",
+        "Money: $2,500 setup Aug 10 2026 and $500 for the first month Sep 14 2026, $3,000 in all (VERIFIED). The October $500 is expected about Oct 12 and does not count until it lands (totals.pending)."
+      ],
+      "guardrails": [
+        "Never the client's or the client's company's name, never any detail that points to the client, and never public.",
+        "No quotes from the client or the client's staff.",
+        "No screenshots of the live system, no link to it, and nothing from the client's accounts, calls or invoices.",
+        "No demo link or demo screenshots until the demo is fixed and Cruz decides.",
+        "Never an hours figure: none was measured.",
+        "The deal and payments stay hidden until Cruz answers Q6; they still count in the totals."
+      ],
+      "openQuestions": [
+        "Did the Oct 12 2026 payment land? (Q5)",
+        "Show this node's deal and payments at all, behind the password? (Q6)"
+      ],
+      "pricing": {
+        "model": "fixed",
+        "setup": 2500,
+        "monthly": 500,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2026-08-10",
+        "notes": "Signed services agreement: the build fee in full on the effective date, the monthly fee from go-live, invoices through Stripe."
+      },
+      "payments": [
+        { "date": "2026-08-10", "dateApprox": false, "amount": 2500, "amountApprox": false, "method": "stripe-payment-link", "tag": "VERIFIED", "basis": "The client's payment confirmation email of Aug 10 2026 and the Aug 12 payout of $2,426.23 net." },
+        { "date": "2026-09-14", "dateApprox": false, "amount": 500, "amountApprox": false, "method": "stripe-payment-link", "tag": "VERIFIED", "basis": "A Stripe payment link sent with the invoice email of Sep 14 2026; the Sep 16 payout of $480.74 net is the only match. No Stripe receipt in email; verified by timing and confirmed by Cruz." }
+      ],
+      "ltvToDate": {
+        "amount": 3000,
+        "approx": false,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "$2,500 setup plus one $500 month. The October payment is pending and not counted."
+      },
+      "oneNumber": {
+        "value": 959,
+        "label": "automated tests passing at the Oct 5 2026 deploy",
+        "tag": "VERIFIED",
+        "asOf": "2026-10-05",
+        "note": "918 test functions at the same deploy."
+      },
+      "visual": {
+        "kind": "checkpoint-replay",
+        "dataFile": "data/visuals/executive-coach-back-office.json",
+        "notes": "A call's journey: the post-call job's checkpointed steps, from the step list in the code. The replay shows a job that dies at step 4 and resumes at step 4, not step 1. Nothing from the live system or the client's accounts."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "off" }
+    },
+    {
+      "slug": "icf-la-proposal",
+      "lane": "milestone",
+      "tier": "tick",
+      "nameMode": "company",
+      "companyName": "Proposal to the ICF Los Angeles accelerator",
+      "anonLabel": "Proposal to a coaching federation accelerator",
+      "industry": "Professional coaching association (an accelerator program)",
+      "start": "2026-09-22",
+      "end": null,
+      "status": "milestone",
+      "countsInTotal": false,
+      "related": ["session-icf-colorado"],
+      "facts": [
+        "Cruz submitted an eight-session proposal for the AI track of the ICF Los Angeles accelerator on Sep 22 2026, 8 days before the deadline (VERIFIED).",
+        "Decision pending; no decision date has been published.",
+        "It came through a referral from a coach who attended the Jul 30 session."
+      ],
+      "guardrails": [
+        "Submitted only. Never imply it was accepted or that Cruz was selected."
+      ],
+      "openQuestions": [],
+      "pricing": {
+        "model": "none",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": null,
+        "asOf": null,
+        "notes": null
+      },
+      "payments": [],
+      "ltvToDate": null,
+      "oneNumber": {
+        "value": 8,
+        "label": "days before the deadline the proposal went in",
+        "tag": "VERIFIED",
+        "asOf": "2026-09-22",
+        "note": null
+      },
+      "visual": {
+        "kind": "none",
+        "dataFile": null,
+        "notes": null
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    },
+    {
+      "slug": "session-goal-imagery",
+      "lane": "session",
+      "tier": "node",
+      "nameMode": "company",
+      "companyName": "Goal Imagery Coaching Academy alumni",
+      "anonLabel": "A coaching school's alumni group",
+      "industry": "Coaching school (an alumni group)",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "status": "event",
+      "countsInTotal": true,
+      "related": [],
+      "facts": [
+        "A free one-hour live webinar for the alumni group of a coaching school, Sep 30 2026, noon Eastern.",
+        "How it came about: Cruz's cold email of Aug 27 2026 got a yes the same day; a phone call followed Sep 17 (VERIFIED).",
+        "Cruz made a one-hour training and its deck (VERIFIED, files). The video call dropped everyone at the start (CLAIMED, Cruz).",
+        "No paying client came from it. A sign-up on Oct 5 2026 was withdrawn Oct 7 before any payment; Cruz decides whether to mention it.",
+        "The recording sits with the host and never appears on the site."
+      ],
+      "guardrails": [
+        "No headcounts of any kind.",
+        "No recording, no attendee names, no faces.",
+        "Never reuse the claims in Cruz's pitch email for this session: they are unsupported."
+      ],
+      "openQuestions": [],
+      "pricing": {
+        "model": "free",
+        "setup": null,
+        "monthly": null,
+        "extras": [],
+        "tag": "VERIFIED",
+        "asOf": "2026-09-30",
+        "notes": "Free to attend."
+      },
+      "payments": [],
+      "ltvToDate": {
+        "amount": 0,
+        "approx": false,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "Free session."
+      },
+      "oneNumber": null,
+      "visual": {
+        "kind": "session-outline",
+        "dataFile": "data/visuals/session-goal-imagery.json",
+        "notes": "The session's date, time, title as found and the outline of the deck prepared for the day. What was actually said is not recorded. No recording, no names or faces, no headcounts."
+      },
+      "words": { "built": null, "challenges": null, "learned": null, "results": null },
+      "quotes": [],
+      "visibility": { "node": "password", "number": "password", "money": "password" }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "slug": "origin-2022",
+  "kind": "store-list",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "period": {
+      "start": "2022-07",
+      "end": "2023-02"
+    },
+    "builderNote": "Four of Cruz's own online stores, folded into one collapsed node. whatItWas is a factual working description for Cruz to rewrite, not site copy.",
+    "stores": [
+      {
+        "order": 1,
+        "name": "Sock Stop",
+        "whatItWas": "A Shopify dropshipping store selling socks, with outreach to review channels and short-video creators",
+        "platform": "Shopify",
+        "dates": [
+          {
+            "event": "store live",
+            "date": "2022-07-21",
+            "precision": "live by this date",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "first payout",
+            "date": "2022-07-26",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "last payout",
+            "date": "2022-08-26",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "monthly store fee payments started failing",
+            "date": "2022-10-03",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "payouts paused",
+            "date": "2022-10-22",
+            "tag": "VERIFIED"
+          }
+        ],
+        "salesOnRecord": true,
+        "figures": {
+          "showOnSite": false,
+          "decisionPending": "Cruz decides whether the site shows these figures or no figure at all.",
+          "notInBrightwoodTotal": true,
+          "window": {
+            "from": "2022-07-26",
+            "to": "2022-08-26"
+          },
+          "orders": {
+            "value": 9,
+            "tag": "VERIFIED",
+            "asOf": "2022-08-26",
+            "basis": "three Shopify Payments payout notices"
+          },
+          "charged": {
+            "value": 158.37,
+            "tag": "VERIFIED",
+            "asOf": "2022-08-26",
+            "basis": "three Shopify Payments payout notices",
+            "currency": "USD"
+          },
+          "refunded": {
+            "value": 46.2,
+            "tag": "VERIFIED",
+            "asOf": "2022-08-26",
+            "basis": "first payout notice",
+            "currency": "USD"
+          },
+          "paidOut": {
+            "value": 112.17,
+            "tag": "VERIFIED",
+            "asOf": "2022-08-26",
+            "basis": "three Shopify Payments payout notices",
+            "currency": "USD"
+          },
+          "payouts": [
+            {
+              "date": "2022-07-26",
+              "orders": 6,
+              "paidOut": 52.21,
+              "tag": "VERIFIED",
+              "asOf": "2022-07-26"
+            },
+            {
+              "date": "2022-08-16",
+              "orders": 1,
+              "paidOut": 17.86,
+              "tag": "VERIFIED",
+              "asOf": "2022-08-16"
+            },
+            {
+              "date": "2022-08-26",
+              "orders": 2,
+              "paidOut": 42.1,
+              "tag": "VERIFIED",
+              "asOf": "2022-08-26"
+            }
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "name": "Sureal Designs",
+        "whatItWas": "A Shopify store opened on a trial and closed within a week; what it sold is not on record",
+        "platform": "Shopify",
+        "dates": [
+          {
+            "event": "trial started",
+            "date": "2022-07-25",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "store closed",
+            "date": "2022-07-31",
+            "tag": "VERIFIED"
+          }
+        ],
+        "salesOnRecord": false
+      },
+      {
+        "order": 3,
+        "name": "Index Wellness",
+        "whatItWas": "A Shopify store for a migraine-relief product, with sponsorship pitches to short-video creators",
+        "platform": "Shopify",
+        "dates": [
+          {
+            "event": "storefront opened",
+            "date": "2022-10-05",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "creator sponsorship pitches",
+            "date": "2022-12-02",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "store closed",
+            "date": "2023-01-17",
+            "tag": "VERIFIED"
+          }
+        ],
+        "salesOnRecord": false
+      },
+      {
+        "order": 4,
+        "name": "Shot Clock Apparel",
+        "whatItWas": "A Shopify store for print-on-demand basketball apparel, with its own About page in Cruz's words",
+        "platform": "Shopify",
+        "dates": [
+          {
+            "event": "storefront opened",
+            "date": "2022-11-19",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "product pages saved as PDFs",
+            "date": "2022-11-24",
+            "endDate": "2022-11-25",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "monthly store fee payments started failing",
+            "date": "2023-01-17",
+            "tag": "VERIFIED"
+          },
+          {
+            "event": "store frozen",
+            "date": "2023-02-14",
+            "tag": "VERIFIED"
+          }
+        ],
+        "salesOnRecord": false,
+        "listedTeePrice": {
+          "value": 29.99,
+          "tag": "VERIFIED",
+          "asOf": "2022-11-25",
+          "basis": "saved product pages",
+          "currency": "USD",
+          "showOnSite": false
+        }
+      }
+    ],
+    "nameSwitch": {
+      "fieldsThatCarryTheCompanyName": [
+        "stores[].name"
+      ],
+      "builderNote": "The store names are Cruz's own brands and match this node's company name in the node list. If the node's name switch is ever off, hide stores[].name and show the order and dates only."
+    },
+    "counts": {
+      "stores": {
+        "value": 4,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "Shopify notices for four stores"
+      },
+      "storesWithSalesOnRecord": {
+        "value": 1,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "only Sock Stop has order or payout notices"
+      }
+    },
+    "cruzSlots": [
+      {
+        "field": "nodeSummary",
+        "value": null,
+        "question": "What did each store teach you that you used later?"
+      },
+      {
+        "field": "showSockStopFigures",
+        "value": null,
+        "question": "Show the Sock Stop figures from Shopify, or no figure?"
+      },
+      {
+        "field": "otherSales",
+        "value": null,
+        "question": "Did Shot Clock Apparel or Index Wellness sell anything outside the records?"
+      }
+    ]
+  },
+  "sources": [
+    "Shopify account notices for each store, 2022 to 2023 (store opened, payouts, store fees, closed)",
+    "Shopify Payments payout notices for Sock Stop, Jul 26 to Aug 26, 2022",
+    "Two Shot Clock Apparel product pages saved as PDFs, Nov 24 and 25, 2022",
+    "Checked company list, Oct 8, 2026"
+  ]
+}

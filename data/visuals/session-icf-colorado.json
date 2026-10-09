@@ -1,0 +1,121 @@
+{
+  "slug": "session-icf-colorado",
+  "kind": "session-outline",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "date": "2026-07-30",
+    "format": "free live webinar on Zoom",
+    "time": {
+      "start": "11:18",
+      "end": "12:55",
+      "timezone": "America/Denver",
+      "minutes": {
+        "value": 97,
+        "tag": "VERIFIED",
+        "asOf": "2026-07-30",
+        "basis": "session start and end times"
+      }
+    },
+    "sessionTitleAsFound": "The AI Fulfillment Playbook for Coaches",
+    "outline": {
+      "tag": "VERIFIED",
+      "asOf": "2026-07-30",
+      "basis": "Academy briefing P2 (what the session covered), cross-checked against the deck's section dividers",
+      "items": [
+        {
+          "order": 1,
+          "workingLabel": "Where a coach's time goes",
+          "source": "briefing P2"
+        },
+        {
+          "order": 2,
+          "workingLabel": "The AI tools, and where a system gets built",
+          "source": "deck"
+        },
+        {
+          "order": 3,
+          "workingLabel": "Confidentiality",
+          "source": "briefing P2"
+        },
+        {
+          "order": 4,
+          "workingLabel": "Five systems a coach can build without a developer",
+          "source": "briefing P2",
+          "systems": [
+            {
+              "id": "post-call-flow",
+              "workingLabel": "Post-call flow"
+            },
+            {
+              "id": "pre-session-prep",
+              "workingLabel": "Pre-session prep"
+            },
+            {
+              "id": "onboarding",
+              "workingLabel": "Onboarding"
+            },
+            {
+              "id": "resources",
+              "workingLabel": "Resource recommendations"
+            },
+            {
+              "id": "client-profile",
+              "workingLabel": "A living client profile"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "workingLabel": "How to start: an audit of your own week",
+          "source": "deck"
+        },
+        {
+          "order": 6,
+          "workingLabel": "An offer, then questions",
+          "source": "deck"
+        }
+      ]
+    },
+    "playbookAfter": {
+      "pages": {
+        "value": 67,
+        "tag": "VERIFIED",
+        "asOf": "2026-07-31",
+        "basis": "the playbook PDF made after the session"
+      },
+      "date": "2026-07-31"
+    },
+    "outcome": {
+      "payingClientsFromSession": {
+        "value": 1,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "the current retainer came from this session"
+      },
+      "linksToNode": "executive-coach-back-office"
+    },
+    "rules": [
+      "No headcounts of any kind: no sign-up, turnout or booked-call numbers.",
+      "Describe it only as a live webinar for the AI learning group. Never imply a formal tie to the federation.",
+      "No recording, attendee names or faces."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "How did you get the room, and which parts of the agenda were yours?"
+      },
+      {
+        "field": "whatBroke",
+        "value": null,
+        "question": "What broke before the day, and how did you catch it?"
+      }
+    ]
+  },
+  "sources": [
+    "Academy briefing, section P2 (date, times, what the session covered)",
+    "The session's slide deck (section dividers only)",
+    "Checked company list, Oct 8, 2026 (the outcome)"
+  ]
+}

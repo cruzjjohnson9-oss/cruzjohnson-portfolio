@@ -1,0 +1,129 @@
+{
+  "slug": "farm-prototype",
+  "kind": "stage-strip",
+  "tag": "real-structure",
+  "asOf": "2026-10-08",
+  "data": {
+    "builtOn": {
+      "date": "2026-03-14",
+      "tag": "VERIFIED",
+      "basis": "every file in the folder is dated Mar 14, 2026"
+    },
+    "stagesTag": {
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08",
+      "basis": "the six stage scripts, read for names and docstrings only"
+    },
+    "stages": [
+      {
+        "order": 1,
+        "script": "ingest.py",
+        "workingLabel": "Ingest footage",
+        "builderNote": "Scans a drop folder for raw clips, reads each clip's length, sorts it by type and queues it."
+      },
+      {
+        "order": 2,
+        "script": "transcribe.py",
+        "workingLabel": "Transcribe",
+        "builderNote": "Speech to text with word-level timestamps (OpenAI Whisper)."
+      },
+      {
+        "order": 3,
+        "script": "find_clips.py",
+        "workingLabel": "Find clips",
+        "builderNote": "A Claude model scores moments in the transcript as short-video candidates."
+      },
+      {
+        "order": 4,
+        "script": "generate_content.py",
+        "workingLabel": "Generate content",
+        "builderNote": "A Claude model writes hooks, captions and per-platform text for each clip."
+      },
+      {
+        "order": 5,
+        "script": "edit_short.py",
+        "workingLabel": "Edit the short",
+        "builderNote": "ffmpeg trims the clip, cuts silences, burns in captions, adds music and exports a vertical 9:16 video."
+      },
+      {
+        "order": 6,
+        "script": "schedule_post.py",
+        "workingLabel": "Schedule the post",
+        "builderNote": "Picks the next posting slot. The call to the scheduling service was never written: the code prints the post for manual posting instead.",
+        "stubbed": true
+      }
+    ],
+    "orchestrator": {
+      "script": "run_pipeline.py",
+      "builderNote": "Chains the stages. It groups transcribe and find clips into one stage, so its own docstring counts five."
+    },
+    "counts": {
+      "pythonScripts": {
+        "value": 7,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "six stage scripts plus the orchestrator"
+      },
+      "pythonLines": {
+        "value": 1064,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "line count of the seven scripts"
+      },
+      "instructionFiles": {
+        "value": 5,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "step-by-step instruction files that sit beside the scripts"
+      },
+      "videosProduced": {
+        "value": 0,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "output folder is empty"
+      },
+      "footageFilesReceived": {
+        "value": 0,
+        "tag": "VERIFIED",
+        "asOf": "2026-10-08",
+        "basis": "the raw footage drop folder is empty"
+      }
+    },
+    "endState": {
+      "status": "prototype, never ran",
+      "ran": false,
+      "postingStep": "stubbed",
+      "footageFolder": "empty",
+      "outputFolder": "empty",
+      "versionControl": "none",
+      "lastActivity": {
+        "date": "2026-03-16",
+        "tag": "VERIFIED",
+        "basis": "replaced two days after the build by a general short-video pipeline"
+      },
+      "tag": "VERIFIED",
+      "asOf": "2026-10-08"
+    },
+    "rules": [
+      "Never name the farm, its location or its owners.",
+      "Never suggest that any content was produced or posted.",
+      "Never show the folder's environment file."
+    ],
+    "cruzSlots": [
+      {
+        "field": "caption",
+        "value": null,
+        "question": "Did anyone at the farm ask for this, or did you build it on your own?"
+      },
+      {
+        "field": "lesson",
+        "value": null,
+        "question": "What did this prototype teach you that you used in the next build?"
+      }
+    ]
+  },
+  "sources": [
+    "The prototype's folder on Cruz's Mac: six stage scripts, the orchestrator and five instruction files (names, docstrings and line counts only)",
+    "Credentials record and checked company list, Oct 8, 2026 (dates and the never-ran status)"
+  ]
+}
