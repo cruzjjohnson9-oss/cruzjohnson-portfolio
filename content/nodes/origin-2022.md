@@ -67,6 +67,14 @@ Every number you type here has to match the facts at the top of this file.
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 9 orders (VERIFIED, as of Aug 26, 2022). The number stays hidden until you answer Q10, so this slot renders only after that.
+-->
+
+
 ## Caption for the visual
 
 <!--

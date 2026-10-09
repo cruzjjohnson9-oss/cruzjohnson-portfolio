@@ -69,6 +69,14 @@ The one number on this panel: 959 tests passing at the Oct 5, 2026 deploy (VERIF
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 959 tests passing (VERIFIED, as of Oct 5, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--

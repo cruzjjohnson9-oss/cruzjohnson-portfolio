@@ -46,3 +46,7 @@ private/
 
 # Claude Code personal settings (can hold local paths)
 .claude/settings.local.json
+
+# playwright output
+/test-results/
+/playwright-report/

@@ -65,6 +65,14 @@ sign-up or turnout counts.
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 1 paying client from the session (VERIFIED, as of Oct 8, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--

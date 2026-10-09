@@ -67,6 +67,14 @@ How did it end on May 28, and whose call was it?
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 426 prospects emailed in week 1 (CLAIMED, as of Mar 16, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--

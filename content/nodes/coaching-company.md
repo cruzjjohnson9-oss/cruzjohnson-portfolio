@@ -59,6 +59,14 @@ Say plainly how it ended. No names and no quotes.
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 4 weeks live (VERIFIED, as of Jul 14, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--
