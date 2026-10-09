@@ -65,6 +65,14 @@ Say plainly how it ended. Every number you type has to match the facts at the to
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 504 emails sent in week 1 (CLAIMED, as of May 12, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--

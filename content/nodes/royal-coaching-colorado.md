@@ -84,6 +84,14 @@ saved, with or without a number.
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 5 written introductions (VERIFIED, as of Oct 8, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--

@@ -216,6 +216,16 @@ $500 only once it lands. The date shown is refreshed on Nov 2.
 <!-- Title of the small chart of automated tests per build: 0 on Royal Coaching Colorado; 244 test functions on the Drawing From the Well Coaching pilot; 918 test functions and 959 passing tests on the executive coach back office at the Oct 5, 2026 deploy (all VERIFIED, as of Oct 8, 2026). -->
 
 
+## chart.tests.functions
+
+<!-- Words next to each build's test-function count in the tests chart (0, then 244, then 918). -->
+
+
+## chart.tests.passed
+
+<!-- Words next to the 959 passing tests at the Oct 5, 2026 deploy (VERIFIED). -->
+
+
 <!-- PROJECT PANELS AND PAGES -->
 
 ## panel.close
@@ -393,6 +403,21 @@ $500 only once it lands. The date shown is refreshed on Nov 2.
 ## method.check
 
 <!-- How a payment was made: a paper check. -->
+
+
+## extra.revenue-share
+
+<!-- Words for a revenue-share deal term (EVOLV: 15% per deal; it earned $0, VERIFIED, as of Oct 8, 2026). -->
+
+
+## extra.per-install
+
+<!-- Words for a per-install fee (Recapture: $20 per install; none came due). -->
+
+
+## extra.pass-through
+
+<!-- Words for taxes and payment processing fees passed through to the client under the signed agreement (the leadership coaching company). -->
 
 
 <!-- STATUS WORDS (a few words in each project's header) -->
@@ -609,6 +634,196 @@ $500 only once it lands. The date shown is refreshed on Nov 2.
 <!-- Marker where it picks up again (step 4 again, not step 1). -->
 
 
+## visual.origin-2022.stores
+
+<!-- Label next to the count of stores (4, VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.origin-2022.stores-with-sales
+
+<!-- Label next to the count of stores with sales on record (1, VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.evolv.meetings
+
+<!-- Label next to the 0 meetings booked in week 1 (CLAIMED, as of Mar 16, 2026). -->
+
+
+## visual.evolv.deals
+
+<!-- Label next to the 0 deals (VERIFIED, as of Apr 10, 2026). -->
+
+
+## visual.evolv.conversations
+
+<!-- Label next to the 0 sales conversations (VERIFIED, as of Apr 10, 2026). -->
+
+
+## visual.evolv.ended
+
+<!-- Label on the end-date marker, May 28, 2026. -->
+
+
+## visual.farm-prototype.videos
+
+<!-- Label next to the 0 videos produced (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.farm-prototype.footage
+
+<!-- Label next to the 0 footage files received (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.farm-prototype.scripts
+
+<!-- Label next to the 7 Python scripts (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.farm-prototype.lines
+
+<!-- Label next to the 1,064 Python lines (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.farm-prototype.instructions
+
+<!-- Label next to the 5 instruction files (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.recapture.replies-person
+
+<!-- Funnel stage: 0 replies from a person (CLAIMED, as of May 13, 2026). -->
+
+
+## visual.recapture.auto-replies
+
+<!-- Label next to the 7 auto-replies and out-of-office replies (CLAIMED, as of May 12, 2026). -->
+
+
+## visual.recapture.bounces
+
+<!-- Label next to the 0 bounces (CLAIMED, as of May 12, 2026). -->
+
+
+## visual.famous-amos-tacos.planned
+
+<!-- Status word on every section and step of the page map: all of it is planned scope from your Mar 24, 2026 plan until you confirm what shipped. -->
+
+
+## visual.royal-coaching-colorado.found
+
+<!-- Marker for the day the outage's cause was found (Jul 13, 2026, INFERRED). -->
+
+
+## visual.royal-coaching-colorado.sessions-missed
+
+<!-- Label next to the about 8 sessions without a recap during the outage (VERIFIED, approximate, as of Oct 8, 2026). -->
+
+
+## visual.royal-coaching-colorado.jobs-peak
+
+<!-- Label next to the 10 scheduled jobs at the peak (VERIFIED, as of May 14, 2026). -->
+
+
+## visual.royal-coaching-colorado.jobs-end
+
+<!-- Label next to the 6 scheduled jobs at the last commit (VERIFIED, as of Jul 21, 2026). -->
+
+
+## visual.royal-coaching-colorado.commits
+
+<!-- Label next to the 245 commits (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.royal-coaching-colorado.lines
+
+<!-- Label next to the 15,880 Python lines (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.royal-coaching-colorado.tests
+
+<!-- Label next to the 0 automated test functions (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.royal-coaching-colorado.suspended
+
+<!-- Label on the suspension marker, Aug 16, 2026 (VERIFIED), with the data kept. -->
+
+
+## visual.coaching-company.also-new
+
+<!-- Label for the parts that the code listing shows as also new in this build. -->
+
+
+## visual.coaching-company.removed
+
+<!-- Label for the parts removed from the base platform. -->
+
+
+## visual.drawing-from-the-well.tests
+
+<!-- Label next to the 244 test functions (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.drawing-from-the-well.test-files
+
+<!-- Label next to the 14 test files (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.drawing-from-the-well.commits
+
+<!-- Label next to the 15 commits (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.drawing-from-the-well.sessions-run
+
+<!-- Label next to the 0 real sessions run (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.drawing-from-the-well.residual-risks
+
+<!-- Label next to the 4 documented residual risks in the anonymizer limits document (VERIFIED, as of Aug 6, 2026). -->
+
+
+## visual.session-icf-colorado.minutes
+
+<!-- Label next to the 97 session minutes (VERIFIED, as of Jul 30, 2026). -->
+
+
+## visual.session-icf-colorado.playbook-pages
+
+<!-- Label next to the 67 playbook pages made after the session (VERIFIED, as of Jul 31, 2026). -->
+
+
+## visual.session-icf-colorado.outcome
+
+<!-- Label next to the 1 paying client who came from this session, the current retainer (VERIFIED, as of Oct 8, 2026). -->
+
+
+## visual.session-goal-imagery.planned-minutes
+
+<!-- Label next to the 60 minutes the session was booked for (VERIFIED, as of Sep 30, 2026). -->
+
+
+## visual.executive-coach-back-office.tests-passed
+
+<!-- Label next to the 959 tests passing at the Oct 5, 2026 deploy (VERIFIED). -->
+
+
+## visual.executive-coach-back-office.test-functions
+
+<!-- Label next to the 918 test functions (VERIFIED, as of Oct 5, 2026). -->
+
+
+## visual.executive-coach-back-office.lines
+
+<!-- Label next to the 39,724 Python lines (VERIFIED, as of Oct 5, 2026). -->
+
+
+## visual.executive-coach-back-office.commits
+
+<!-- Label next to the 380 commits (VERIFIED, as of Oct 5, 2026). -->
+
+
 <!-- LEDGER PAGE (behind the password) -->
 
 ## ledger.heading
@@ -659,6 +874,16 @@ $500 only once it lands. The date shown is refreshed on Nov 2.
 ## ledger.withheld
 
 <!-- Footnote for the lock mark on rows whose names are withheld. -->
+
+
+## ledger.private
+
+<!-- Word shown in place of every amount on a row whose deal is private. Today: the executive coach back office row, while Q6 is open. -->
+
+
+## ledger.difference
+
+<!-- Note near the total: why the rows and the monthly chart add up to less than the headline until the Stripe export (Q4). The difference itself never shows as a figure. -->
 
 
 ## chart.money.heading

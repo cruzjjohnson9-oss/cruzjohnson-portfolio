@@ -1,0 +1,846 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. One accent color. Contrast is computed by
+  scripts/check-contrast.ts; keep that script's token list in step with
+  this block.
+*/
+@theme {
+  --color-paper: #fafaf7;
+  --color-ink: #1c1b1a;
+  --color-muted: #57544c;
+  --color-accent: #1d6b4f;
+  --color-control: #6e6a60;
+  --color-line: #d9d6cd;
+  --color-marker-bg: #f4efdc;
+  --color-wash: #f1f0ea;
+
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+
+  --radius-sm: 2px;
+}
+
+/* ---------- base ---------- */
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+main {
+  display: block;
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+.page-gutter {
+  padding-inline: 16px;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1360px;
+}
+
+@media (min-width: 768px) {
+  .page-gutter {
+    padding-inline: 32px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 8px 12px;
+  border: 1px solid var(--color-control);
+}
+
+.skip-link:focus-visible {
+  left: 8px;
+  top: 8px;
+}
+
+.hr-line {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+/* ---------- slot markers and working labels ---------- */
+
+.slot-marker,
+.working-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  background: var(--color-marker-bg);
+  outline: 1px dashed var(--color-control);
+  outline-offset: 1px;
+  padding: 0 3px;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- tags (always words, never color alone) ---------- */
+
+.tag-chip {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.tag-demo {
+  background: var(--color-marker-bg);
+}
+
+.fig-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5em;
+  row-gap: 2px;
+}
+
+.fig-asof {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- no-JavaScript switch ----------
+   The server renders html.no-js; the first inline script removes the
+   class. With JavaScript off, the graphical timeline stays hidden and
+   the plain list is the timeline. */
+
+.no-js .js-only {
+  display: none !important;
+}
+
+/* ---------- header nav ---------- */
+
+.nav-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  padding: 2px 10px;
+}
+
+.nav-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-menu[open] .nav-menu-open-label,
+.nav-menu:not([open]) .nav-menu-close-label {
+  display: none;
+}
+
+.nav-list-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav-list-desktop {
+    display: flex;
+    gap: 20px;
+  }
+  .nav-menu {
+    display: none;
+  }
+}
+
+.nav-menu .nav-menu-list {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* Disclosure controls meet the 24 px target minimum. */
+.summary-control {
+  min-height: 24px;
+  padding-block: 2px;
+  cursor: pointer;
+}
+
+/* ---------- timeline ---------- */
+
+.timeline-wrap {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+@media (max-width: 767.98px) {
+  /* Under 768 px there is no timeline. The plain list is the view. */
+  .timeline-wrap {
+    display: none;
+  }
+}
+
+.tl-grid {
+  position: relative;
+}
+
+.tl-lane {
+  position: relative;
+  border-top: 1px solid var(--color-line);
+}
+
+.tl-lane-label {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  padding-top: 4px;
+}
+
+.tl-subrow {
+  position: relative;
+  height: 40px;
+}
+
+.tl-subrow-feature {
+  height: 52px;
+}
+
+.tl-subrow-session {
+  height: 34px;
+}
+
+.tl-bar {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-wash);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  padding: 0 6px;
+  min-width: 24px;
+  min-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tl-bar:hover,
+.tl-bar:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.tl-bar-feature {
+  border-width: 2px;
+}
+
+.tl-bar-ongoing {
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.tl-bar-label-out {
+  position: absolute;
+  left: 100%;
+  margin-left: 6px;
+}
+
+.tl-bar-overflow .tl-bar-label-in {
+  display: none;
+}
+
+.tl-callout,
+.tl-bar-callout {
+  position: absolute;
+  z-index: 30;
+  background: var(--color-paper);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  min-width: 180px;
+  max-width: 280px;
+  white-space: normal;
+}
+
+.tl-bar-callout {
+  display: none;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+}
+
+.tl-bar:hover .tl-bar-callout,
+.tl-bar:focus-visible .tl-bar-callout {
+  display: block;
+}
+
+.tl-tick {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 24px;
+  min-height: 24px;
+  margin-left: -12px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.tl-tick::before {
+  content: "";
+  width: 2px;
+  background: var(--color-ink);
+}
+
+.tl-tick:hover::before,
+.tl-tick:focus-visible::before,
+.tl-tick[aria-expanded="true"]::before {
+  background: var(--color-accent);
+}
+
+.tl-session-link {
+  position: absolute;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tl-session-link::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--color-wash);
+  border: 1px solid var(--color-control);
+}
+
+.tl-session-link:hover::before,
+.tl-session-link:focus-visible::before {
+  border-color: var(--color-accent);
+}
+
+@media (pointer: coarse) {
+  .tl-bar,
+  .tl-tick,
+  .tl-session-link {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.tl-axis {
+  position: relative;
+  height: 28px;
+}
+
+.tl-axis-label {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-month-line {
+  position: absolute;
+  top: 0;
+  bottom: 28px;
+  width: 1px;
+  background: var(--color-line);
+}
+
+.tl-origin-fold {
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  min-width: 24px;
+  min-height: 24px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.tl-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  padding-top: 10px;
+}
+
+.tl-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tl-key-swatch-feature {
+  width: 22px;
+  height: 14px;
+  border: 2px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-wash);
+}
+
+.tl-key-swatch-node {
+  width: 22px;
+  height: 11px;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-wash);
+}
+
+.tl-key-swatch-tick {
+  width: 2px;
+  height: 14px;
+  background: var(--color-ink);
+}
+
+.tl-key-swatch-bar {
+  width: 28px;
+  height: 8px;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-wash);
+}
+
+/* ---------- plain list ---------- */
+
+.node-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.node-list li.node-row {
+  border-top: 1px solid var(--color-line);
+  padding: 10px 0;
+  display: grid;
+  gap: 2px 16px;
+}
+
+@media (min-width: 640px) {
+  .node-list li.node-row {
+    grid-template-columns: 110px 1fr;
+  }
+}
+
+.node-row:target {
+  background: var(--color-marker-bg);
+  outline: 1px dashed var(--color-control);
+}
+
+.node-row-date {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- panel and full page ---------- */
+
+.site-frame {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .with-panel:has(.panel-aside) .home-flagship {
+    display: none;
+  }
+
+  .panel-aside {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    min-width: 420px;
+    overflow-y: auto;
+    background: var(--color-paper);
+    border-left: 1px solid var(--color-control);
+    padding: 20px 24px 40px;
+    z-index: 40;
+  }
+
+  .with-panel:has(.panel-aside) .site-main {
+    width: 56%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .panel-aside {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    background: var(--color-paper);
+    padding: 16px 16px 40px;
+    z-index: 40;
+  }
+}
+
+.home-flagship {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 42%);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .home-flagship {
+    display: block;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.panel-close {
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: none;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+/* ---------- node article ---------- */
+
+.node-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  align-items: baseline;
+}
+
+.node-section + .node-section {
+  margin-top: 20px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 14px;
+}
+
+.node-section h2,
+.node-section h3 {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ---------- deal block and ledger ---------- */
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: 4px 16px;
+  font-size: 0.9375rem;
+}
+
+.deal-grid dt {
+  color: var(--color-muted);
+}
+
+.ledger-row {
+  border-top: 1px solid var(--color-line);
+  padding: 12px 0;
+}
+
+.ledger-cells {
+  display: grid;
+  gap: 4px 16px;
+}
+
+@media (min-width: 900px) {
+  .ledger-cells {
+    grid-template-columns: 2fr repeat(5, minmax(90px, 1fr));
+    align-items: baseline;
+  }
+  .ledger-cell-label {
+    display: none;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .ledger-cells > div {
+    display: grid;
+    grid-template-columns: minmax(110px, max-content) 1fr;
+    gap: 0 12px;
+  }
+  .ledger-head {
+    display: none;
+  }
+}
+
+.ledger-cell-label {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- visuals ---------- */
+
+.vis-figure {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.vis-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg text {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  fill: var(--color-ink);
+}
+
+svg .svg-muted {
+  fill: var(--color-muted);
+}
+
+svg .svg-line {
+  stroke: var(--color-control);
+}
+
+svg .svg-hairline {
+  stroke: var(--color-line);
+}
+
+svg .svg-accent-stroke {
+  stroke: var(--color-accent);
+}
+
+svg .svg-accent-fill {
+  fill: var(--color-accent);
+}
+
+svg .svg-box {
+  fill: var(--color-wash);
+  stroke: var(--color-control);
+}
+
+@media (max-width: 767.98px) {
+  /* Under 768 px the vertical list is the visual. */
+  .vis-svg-wrap {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  /* The list stays in the page as the text alternative. */
+  .vis-list-wrap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+.vis-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.vis-list > li {
+  border-top: 1px solid var(--color-line);
+  padding: 6px 0;
+}
+
+.vis-list > li:first-child {
+  border-top: 0;
+}
+
+/* ---------- replay animation plumbing ----------
+   Motion runs only inside a [data-playing] stage, started by a click on
+   the Replay button. The end state is the default, so the server render,
+   the no-JavaScript view and the reduced-motion view are all final. */
+
+.replay-button {
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: none;
+  padding: 2px 10px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+
+[data-playing] .anim-step {
+  opacity: 0;
+  animation: vis-appear 0.01s both;
+  animation-delay: calc(var(--i, 0) * var(--step, 0.3s));
+}
+
+[data-playing] .anim-grow {
+  transform-origin: left center;
+  animation: vis-grow 0.4s both;
+  animation-delay: calc(var(--i, 0) * var(--step, 0.3s));
+}
+
+[data-playing] .anim-grow-v {
+  transform-origin: center bottom;
+  animation: vis-grow-v 0.4s both;
+  animation-delay: calc(var(--i, 0) * var(--step, 0.3s));
+}
+
+[data-playing] .anim-sweep {
+  animation: vis-sweep 6s linear both;
+}
+
+@keyframes vis-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vis-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes vis-grow-v {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vis-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A short fade when the panel opens; the one other allowed motion. */
+.panel-aside {
+  animation: vis-appear 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Replay would do nothing, so the control is hidden. */
+  .replay-button {
+    display: none;
+  }
+}
+
+/* ---------- forms ---------- */
+
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.field-input {
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--color-ink);
+  padding: 6px 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.button-plain {
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-ink);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.button-plain:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* working labels inside SVG graphics */
+.svg-working-bg {
+  fill: var(--color-marker-bg);
+  stroke: var(--color-control);
+  stroke-dasharray: 3 2;
+  stroke-width: 1;
+}
+
+.svg-working-text {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  fill: var(--color-ink);
+}

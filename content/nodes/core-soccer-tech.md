@@ -92,6 +92,14 @@ with or without a number.
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 120 saved versions (VERIFIED, as of Oct 8, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--
@@ -101,6 +109,14 @@ up along the file's own connections, ending in one of the three drafts. Under it
 strip: saved versions per day, Dec 9, 2025 to Feb 3, 2026, with markers for the saves of size
 24, 10, 54 and 34 (13, 10, 44 and 33 working steps). Test data only.
 The caption is one line under the visual, in your words: what the reader is looking at.
+-->
+
+
+## Caption for the version strip
+
+<!--
+One line under the strip of saved versions per day, Dec 9, 2025 to Feb 3, 2026:
+what the reader is looking at.
 -->
 
 

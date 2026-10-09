@@ -58,6 +58,14 @@ The one number on this panel: 0 videos, from 7 scripts and 1,064 lines (VERIFIED
 -->
 
 
+## Words next to the number
+
+<!--
+The words shown on the panel beside this project's one number: what the number counts.
+The figure itself comes from the facts file: 0 videos produced (VERIFIED, as of Oct 8, 2026).
+-->
+
+
 ## Caption for the visual
 
 <!--
