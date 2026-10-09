@@ -33,8 +33,27 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
         ) : null}
       </div>
       <nav>
+        {/* Always visible at 768 px and wider. A closed details element
+            never renders its children, so the desktop nav is its own
+            list. */}
+        <ul className="nav-list-desktop list-none p-0 m-0">
+          <li>
+            <Link href="/ledger" prefetch={false} className="underline">
+              <SlotInline slot={label("nav.ledger")} />
+            </Link>
+          </li>
+          {ABOUT_ENABLED ? (
+            <li>
+              <Link href="/about" prefetch={false} className="underline">
+                <SlotInline slot={label("nav.about")} />
+              </Link>
+            </li>
+          ) : null}
+        </ul>
+        {/* On phones the nav folds into a details menu, so it works
+            without JavaScript. */}
         <details className="nav-menu">
-          <summary>
+          <summary className="summary-control">
             <span className="nav-menu-open-label">
               <SlotInline slot={label("nav.menu-open")} />
             </span>

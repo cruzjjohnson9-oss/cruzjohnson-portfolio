@@ -146,7 +146,6 @@ function toNode(n: z.infer<typeof nodeSchema>): PortfolioNode {
               kind: e.kind,
               percent: e.percent,
               amount: e.amount,
-              per: e.per,
             })),
             tag: n.pricing.tag,
             asOf: n.pricing.asOf,

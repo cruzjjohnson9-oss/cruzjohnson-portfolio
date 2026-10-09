@@ -114,7 +114,7 @@ function Row({ node }: { node: PortfolioNode }) {
       </div>
       {payments.length > 0 ? (
         <details className="mt-1 text-sm">
-          <summary className="cursor-pointer">
+          <summary className="summary-control">
             <SlotInline slot={label("deal.payments")} />
           </summary>
           <ul className="list-none p-0 m-0">

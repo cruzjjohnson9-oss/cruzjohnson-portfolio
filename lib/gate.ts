@@ -54,15 +54,16 @@ export function passwordMatches(submitted: string): boolean {
 
 /**
  * A safe place to return to after sign-in: starts with exactly one "/",
- * is not under /enter, holds no backslash or scheme, under 300 characters.
+ * is not under /enter, holds no backslash, scheme, whitespace or control
+ * character, under 300 characters. Whitespace and control characters are
+ * rejected because the URL parser strips tab, CR and LF before parsing,
+ * so "/\t/host" would otherwise resolve as the protocol-relative //host.
  */
 export function safeNextPath(next: string): string {
   const ok =
-    next.startsWith("/") &&
+    /^\/[^\s\\:\u0000-\u001f]*$/.test(next) &&
     !next.startsWith("//") &&
     !next.startsWith("/enter") &&
-    !next.includes("\\") &&
-    !next.includes(":") &&
     next.length < 300;
   return ok ? next : "/";
 }

@@ -161,25 +161,31 @@ main {
   display: none;
 }
 
+.nav-list-desktop {
+  display: none;
+}
+
 @media (min-width: 768px) {
-  .nav-menu > summary {
-    display: none;
-  }
-  .nav-menu .nav-menu-list {
+  .nav-list-desktop {
     display: flex;
     gap: 20px;
   }
-}
-
-@media (max-width: 767.98px) {
-  .nav-menu:not([open]) .nav-menu-list {
+  .nav-menu {
     display: none;
   }
-  .nav-menu .nav-menu-list {
-    display: grid;
-    gap: 8px;
-    padding: 8px 0;
-  }
+}
+
+.nav-menu .nav-menu-list {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* Disclosure controls meet the 24 px target minimum. */
+.summary-control {
+  min-height: 24px;
+  padding-block: 2px;
+  cursor: pointer;
 }
 
 /* ---------- timeline ---------- */

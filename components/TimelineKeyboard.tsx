@@ -25,6 +25,13 @@ export function TimelineKeyboard({ children }: { children: ReactNode }) {
   }, []);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    // Esc from the timeline closes an open panel (the panel is a
+    // complementary region beside it at 1024 px and wider).
+    if (event.key === "Escape" && document.querySelector(".panel-aside")) {
+      event.preventDefault();
+      window.history.back();
+      return;
+    }
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     const root = ref.current;
     if (!root) return;

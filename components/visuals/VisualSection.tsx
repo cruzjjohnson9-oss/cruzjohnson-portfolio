@@ -27,7 +27,7 @@ function Graphic({ node }: { node: PortfolioNode }) {
   if (!visual) return null;
   switch (visual.kind) {
     case "store-list":
-      return <StoreList data={visual.data} />;
+      return <StoreList data={visual.data} nameMode={node.nameMode} />;
     case "workflow-graph":
       return <WorkflowGraph data={visual.data} nameMode={node.nameMode} />;
     case "phase-strip":

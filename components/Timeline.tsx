@@ -101,13 +101,17 @@ function OriginStores(): ReactNode {
         if (first === undefined || last === undefined) return null;
         const left = layout.originScale(first, "start");
         const width = Math.max(layout.originScale(last, "end") - left, 2);
+        const originNode = facts.nodes.find((n) => n.slug === "origin-2022");
+        const showName = originNode === undefined || originNode.nameMode === "company";
         return (
           <li key={store.order} className="relative h-6">
             <span
               className="absolute top-1 bottom-1 border border-control rounded-sm bg-wash"
               style={{ left: `${left}%`, width: `${width}%` }}
             />
-            <span className="relative text-[11px] whitespace-nowrap">{store.name}</span>
+            <span className="relative text-[11px] whitespace-nowrap">
+              {showName ? store.name : String(store.order)}
+            </span>
           </li>
         );
       })}
@@ -259,8 +263,8 @@ export function Timeline() {
           {/* the axis: origin window dates, then month and year labels */}
           <div className="tl-axis" aria-hidden="true">
             <span className="tl-axis-label" style={{ left: `${layout.origin.width / 2}%` }}>
-              {`${formatDate("2022-07")} `}
-              {`${formatDate("2023-02")}`}
+              {`${formatDate(originNode.start)} `}
+              {originNode.end !== null ? formatDate(originNode.end) : null}
             </span>
             {layout.months.map((m, i) => (
               <span key={m.month} className="tl-axis-label" style={{ left: `${m.left + m.width / 2}%` }}>

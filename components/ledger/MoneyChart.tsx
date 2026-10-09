@@ -1,9 +1,10 @@
 import { getFacts, getNode } from "@/lib/server/facts";
 import { label } from "@/lib/server/content";
 import { formatAmount } from "@/lib/money";
-import { formatMonthShort, formatYear } from "@/lib/dates";
+import { formatDate, formatMonthShort, formatYear } from "@/lib/dates";
 import { slotString } from "@/lib/slots";
 import { SlotInline } from "@/components/SlotText";
+import { TagChip } from "@/components/Tag";
 
 // Money by month (docs/BUILD-SPEC.md section 11): one bar per byMonth
 // entry for its grossIn, a line through each runningTotal, Jan to Oct
@@ -39,8 +40,11 @@ export function MoneyChart() {
 
   return (
     <section className="mt-8" data-testid="money-chart">
-      <h2 className="text-base font-semibold mb-2">
+      <h2 className="text-base font-semibold mb-2 fig-row">
         <SlotInline slot={label("chart.money.heading")} />
+        <span className="fig-asof font-normal">
+          <SlotInline slot={label("common.asof")} /> {formatDate(facts.totals.asOf)}
+        </span>
       </h2>
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="vis-svg border border-line rounded-sm">
         <line x1="0" y1={PLOT_BOTTOM} x2={W} y2={PLOT_BOTTOM} className="svg-hairline" />
@@ -129,13 +133,14 @@ export function MoneyChart() {
               <rect x="1" y="1" width="16" height="8" className="svg-box" strokeDasharray="3 2" />
             </svg>
             <SlotInline slot={label("chart.money.check")} />
+            <TagChip tag={check.tag} />
           </li>
         ) : null}
       </ul>
 
       {/* The same months as text, for screen readers and without JavaScript. */}
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer">
+        <summary className="summary-control">
           <SlotInline slot={label("chart.money.heading")} />
         </summary>
         <table className="mt-2 w-full max-w-md text-left">

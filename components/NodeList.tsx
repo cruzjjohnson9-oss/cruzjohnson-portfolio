@@ -39,7 +39,12 @@ function Row({ node }: { node: PortfolioNode }) {
         <p className="flex items-baseline gap-2">
           {node.anonymous ? <Lock /> : null}
           {node.hasPage ? (
-            <Link href={`/work/${node.slug}`} prefetch={false} className="underline font-semibold">
+            <Link
+              id={`list-link-${node.slug}`}
+              href={`/work/${node.slug}`}
+              prefetch={false}
+              className="underline font-semibold"
+            >
               {node.displayName}
             </Link>
           ) : (

@@ -49,6 +49,20 @@ test("the right password signs in and returns to the deep link", async ({ page, 
   await expect(page.getByTestId("node-list")).toBeVisible();
 });
 
+test("whitespace tricks in next cannot leave the site", async ({ request }) => {
+  // The URL parser strips tab and newline, so "/\t/host" would resolve
+  // as a protocol-relative address if the gate let it through.
+  for (const next of ["/\t/evil.example", "/\n/evil.example", "//evil.example"]) {
+    const response = await request.post("/enter/verify", {
+      maxRedirects: 0,
+      form: { password: TEST_PASSWORD, next },
+    });
+    expect(response.status(), JSON.stringify(next)).toBe(303);
+    const location = response.headers()["location"] ?? "";
+    expect(location, JSON.stringify(next)).not.toContain("evil.example");
+  }
+});
+
 test("an unsafe next value falls back to the home page", async ({ page }) => {
   await page.goto("/enter");
   await page.locator("#password").fill(TEST_PASSWORD);

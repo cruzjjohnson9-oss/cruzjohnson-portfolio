@@ -49,7 +49,6 @@ export interface PricingExtra {
   kind: ExtraKind;
   percent: number | null;
   amount: number | null;
-  per: string | null;
 }
 
 export interface Pricing {

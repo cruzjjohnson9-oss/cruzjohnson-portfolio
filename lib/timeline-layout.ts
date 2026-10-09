@@ -6,8 +6,8 @@ import type { LaneId, PortfolioNode } from "./types";
 // width), an axis break, then a linear month scale from Sep 2025 to the
 // end of the month of the top-level asOf (docs/BUILD-SPEC.md section 8).
 
-const ORIGIN_START = dayNumber("2022-07", "start");
-const ORIGIN_END = dayNumber("2023-02", "end") + 1;
+// The main scale starts at Sep 2025 (docs/BUILD-SPEC.md section 8). The
+// compressed origin window comes from the origin node's own dates.
 const MAIN_START = dayNumber("2025-09", "start");
 
 const ORIGIN_LEFT = 0;
@@ -53,14 +53,16 @@ function mainScale(asOf: string): { end: number; x: (day: number) => number } {
   };
 }
 
-function originX(day: number): number {
-  const span = ORIGIN_END - ORIGIN_START;
-  return ORIGIN_LEFT + ((day - ORIGIN_START) / span) * ORIGIN_WIDTH;
-}
-
 export function buildTimelineLayout(nodes: PortfolioNode[], asOf: string): TimelineLayout {
   const { x } = mainScale(asOf);
   const asOfDay = dayNumber(asOf, "start");
+
+  const originNode = nodes.find((n) => n.slug === "origin-2022");
+  if (!originNode) throw new Error("timeline: origin-2022 missing");
+  const originStart = dayNumber(originNode.start, "start");
+  const originEnd = dayNumber(originNode.end ?? originNode.start, "end") + 1;
+  const originX = (day: number): number =>
+    ORIGIN_LEFT + ((day - originStart) / (originEnd - originStart)) * ORIGIN_WIDTH;
 
   const months = monthRange("2025-09", asOf.slice(0, 7)).map((m) => {
     const left = x(dayNumber(m, "start"));
@@ -105,8 +107,6 @@ export function buildTimelineLayout(nodes: PortfolioNode[], asOf: string): Timel
     .filter((n) => n.lane === "session")
     .map((n) => ({ node: n, left: x(dayNumber(n.start, "start")) }));
 
-  const originNode = nodes.find((n) => n.slug === "origin-2022");
-  if (!originNode) throw new Error("timeline: origin-2022 missing");
   const originBar: PlacedBar = {
     node: originNode,
     left: ORIGIN_LEFT,

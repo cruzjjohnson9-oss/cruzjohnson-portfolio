@@ -95,6 +95,7 @@ export function NodeArticle({
 }) {
   const node = getNode(slug);
   const Heading = variant === "page" ? "h1" : "h2";
+  const SectionHeading = variant === "page" ? "h2" : "h3";
   const status = label(`status.${slug}`);
   const numberWords = nodeSlot(slug, "Words next to the number");
 
@@ -141,15 +142,15 @@ export function NodeArticle({
         if (!slotRenders(slot)) return null;
         return (
           <section key={part.labelKey} className="node-section">
-            <h3>
+            <SectionHeading>
               <SlotInline slot={label(part.labelKey)} />
-            </h3>
+            </SectionHeading>
             <SlotBlock slot={slot} />
           </section>
         );
       })}
 
-      {node.money ? <DealBlock money={node.money} /> : null}
+      {node.money ? <DealBlock money={node.money} headingLevel={SectionHeading} /> : null}
 
       <PrevNextRow slug={slug} variant={variant} />
     </article>

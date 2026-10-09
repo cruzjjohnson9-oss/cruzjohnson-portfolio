@@ -1,4 +1,5 @@
 import type { StoreDate, StoreListData } from "@/lib/visual-types";
+import type { NameMode } from "@/lib/types";
 import { label } from "@/lib/server/content";
 import { dayNumber, formatDate } from "@/lib/dates";
 import { SlotInline } from "@/components/SlotText";
@@ -49,7 +50,11 @@ function StoreEvents({ dates }: { dates: StoreDate[] }) {
   );
 }
 
-export function StoreList({ data }: { data: StoreListData }) {
+export function StoreList({ data, nameMode }: { data: StoreListData; nameMode: NameMode }) {
+  // The store names are Cruz's own brands and match this node's company
+  // name. If the name switch is ever off, show order and dates only
+  // (data/visuals/origin-2022.json nameSwitch).
+  const showNames = nameMode === "company";
   const stores = [...data.stores].sort((a, b) => a.order - b.order);
 
   // Day positions for drawing only (BUILD-SPEC section 5): a month-only
@@ -81,7 +86,7 @@ export function StoreList({ data }: { data: StoreListData }) {
             );
             return (
               <g key={s.order}>
-                <SvgText x={PAD_L} y={rowTop + 12} text={s.name} size={11} />
+                {showNames ? <SvgText x={PAD_L} y={rowTop + 12} text={s.name} size={11} /> : <SvgText x={PAD_L} y={rowTop + 12} text={String(s.order)} size={11} />}
                 {xs.length > 0 ? (
                   <line
                     x1={Math.min(...xs)}
@@ -141,7 +146,7 @@ export function StoreList({ data }: { data: StoreListData }) {
         {stores.map((s) => (
           <div key={s.order} className="mt-3 text-sm">
             <p className="fig-row">
-              <AsFound text={s.name} />
+              {showNames ? <AsFound text={s.name} /> : <span className="num">{s.order}</span>}
               <WorkingLabel text={s.whatItWas} />
             </p>
             <StoreEvents dates={s.dates} />
@@ -181,7 +186,7 @@ export function StoreList({ data }: { data: StoreListData }) {
             <VisListItem key={s.order}>
               <span className="fig-row">
                 <span className="num">{s.order}</span>
-                <AsFound text={s.name} />
+                {showNames ? <AsFound text={s.name} /> : null}
                 <WorkingLabel text={s.whatItWas} />
               </span>
               <StoreEvents dates={s.dates} />

@@ -19,6 +19,15 @@ const OPEN_EXACT = new Set([
 export function proxy(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
 
+  // No favicon.ico file exists, and letting the request through would
+  // serve the custom 404 page outside the gate. Point it at the icon.
+  if (pathname === "/favicon.ico") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/icon.svg";
+    url.search = "";
+    return NextResponse.redirect(url, 308);
+  }
+
   if (OPEN_EXACT.has(pathname) || pathname.startsWith("/_next/static/")) {
     return NextResponse.next();
   }

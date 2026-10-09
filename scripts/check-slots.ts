@@ -248,6 +248,16 @@ if (unknownKeys.length > 0) {
 
 // --- workingLabels still on a page --------------------------------------
 
+// Every working description the components render counts like a
+// workingLabel (data/visuals/README.md): the gate fails while any is
+// still on a page. Keys that never render (builderNote, basis, rules,
+// sources, cause, format, trigger and the rest the loader drops) stay
+// out of the scan.
+const WORKING_KEYS = new Set([
+  "workingLabel", "whatItWas", "event", "outcome", "introducedType",
+  "change", "caughtBy", "claim", "duplicateGuard", "rescue", "onError",
+  "result", "shows",
+]);
 const workingByPage = new Map<string, string[]>();
 let workingTotal = 0;
 for (const node of facts.nodes) {
@@ -255,19 +265,27 @@ for (const node of facts.nodes) {
   const slug = node.slug;
   const raw = JSON.parse(readFileSync(join(root, "data", "visuals", `${slug}.json`), "utf8"));
   const found: string[] = [];
-  const walkJson = (v: unknown, hidden: boolean): void => {
+  const walkJson = (v: unknown, hidden: boolean, parentKey: string | null): void => {
     if (Array.isArray(v)) {
-      v.forEach((x) => walkJson(x, hidden));
+      v.forEach((x) => {
+        // Strings inside a jobs array under the schedule history are
+        // working text too.
+        if (typeof x === "string" && parentKey === "jobs" && !hidden) found.push(x);
+        else walkJson(x, hidden, parentKey);
+      });
     } else if (v && typeof v === "object") {
       const o = v as Record<string, unknown>;
       const nowHidden = hidden || o.showOnSite === false;
       for (const [k, val] of Object.entries(o)) {
-        if (k === "workingLabel" && typeof val === "string" && !nowHidden) found.push(val);
-        else walkJson(val, nowHidden);
+        if (WORKING_KEYS.has(k) && typeof val === "string" && val !== "" && !nowHidden) {
+          found.push(val);
+        } else {
+          walkJson(val, nowHidden, k);
+        }
       }
     }
   };
-  walkJson(raw, false);
+  walkJson(raw, false, null);
   if (found.length > 0) {
     workingByPage.set(`/work/${slug}`, found);
     workingTotal += found.length;

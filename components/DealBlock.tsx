@@ -30,13 +30,20 @@ export function methodKey(method: PaymentMethod): string | null {
   }
 }
 
-export function DealBlock({ money }: { money: NodeMoney }) {
+export function DealBlock({
+  money,
+  headingLevel,
+}: {
+  money: NodeMoney;
+  headingLevel?: "h2" | "h3";
+}) {
   const { pricing, payments, ltvToDate } = money;
+  const Heading = headingLevel ?? "h3";
   return (
     <section className="node-section" data-testid="deal">
-      <h3>
+      <Heading>
         <SlotInline slot={label("deal.heading")} />
-      </h3>
+      </Heading>
       <dl className="deal-grid">
         {pricing?.setup !== null && pricing?.setup !== undefined ? (
           <>
@@ -100,9 +107,9 @@ export function DealBlock({ money }: { money: NodeMoney }) {
       </dl>
       {payments.length > 0 ? (
         <div className="mt-3">
-          <h4 className="text-sm text-muted font-semibold">
+          <p className="text-sm text-muted font-semibold">
             <SlotInline slot={label("deal.payments")} />
-          </h4>
+          </p>
           <ul className="list-none p-0 m-0 text-sm">
             {payments.map((p, i) => {
               const mk = methodKey(p.method);

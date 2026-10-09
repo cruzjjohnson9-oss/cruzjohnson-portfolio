@@ -3,6 +3,7 @@ import { label } from "@/lib/server/content";
 import { formatDate } from "@/lib/dates";
 import { SlotInline } from "@/components/SlotText";
 import { FigCount } from "@/components/Fig";
+import { TagChip } from "@/components/Tag";
 import { AsFound, SvgText, SvgWorking, VisList, VisListItem, WorkingLabel } from "./shared";
 
 // One outline card for both sessions (session-icf-colorado and
@@ -229,7 +230,7 @@ export function SessionOutline({ data, slug }: { data: SessionOutlineData; slug:
                 <VisListItem key={i}>
                   <span className="fig-row">
                     <WorkingLabel text={entry.event} />
-                    <span className="tag-chip">{entry.tag}</span>
+                    <TagChip tag={entry.tag} />
                   </span>
                 </VisListItem>
               ))
