@@ -18,7 +18,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "npm run start -- --port 3105 --hostname 127.0.0.1",
+    command: "npm run start -- --port 3105",
     url: `${BASE_URL}/enter`,
     reuseExistingServer: true,
     timeout: 60_000,

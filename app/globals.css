@@ -573,7 +573,7 @@ main {
 
 .deal-grid {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
   gap: 4px 16px;
   font-size: 0.9375rem;
 }
@@ -632,32 +632,32 @@ main {
   height: auto;
 }
 
-.vis-svg text {
+svg text {
   font-family: var(--font-sans), system-ui, sans-serif;
   fill: var(--color-ink);
 }
 
-.vis-svg .svg-muted {
+svg .svg-muted {
   fill: var(--color-muted);
 }
 
-.vis-svg .svg-line {
+svg .svg-line {
   stroke: var(--color-control);
 }
 
-.vis-svg .svg-hairline {
+svg .svg-hairline {
   stroke: var(--color-line);
 }
 
-.vis-svg .svg-accent-stroke {
+svg .svg-accent-stroke {
   stroke: var(--color-accent);
 }
 
-.vis-svg .svg-accent-fill {
+svg .svg-accent-fill {
   fill: var(--color-accent);
 }
 
-.vis-svg .svg-box {
+svg .svg-box {
   fill: var(--color-wash);
   stroke: var(--color-control);
 }
@@ -689,6 +689,7 @@ main {
   margin: 0;
   padding: 0;
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
 .vis-list > li {

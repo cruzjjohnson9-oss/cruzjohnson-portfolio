@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 
 // Motion only on click (CLAUDE.md). The server renders the end state;
 // clicking Replay remounts the stage with data-playing set, which runs
@@ -17,8 +17,12 @@ export function ReplayGroup({
   buttonText?: string;
 }) {
   const [run, setRun] = useState(0);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // True only after hydration, so the server render has no dead button.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   return (
     <div>

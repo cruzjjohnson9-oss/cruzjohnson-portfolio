@@ -51,7 +51,13 @@ const anonLabels = new Set<string>();
   } else if (v && typeof v === "object") {
     for (const [k, val] of Object.entries(v)) collect(val, k);
   } else if (typeof v === "number" && key !== null) {
-    if (["amount", "setup", "monthly", "allTimeGross", "grossIn", "runningTotal", "stripeNetVerified", "checksOutsideStripe", "net"].includes(key)) {
+    // Zero amounts stay out of the search: the site never prints a $0
+    // deal (the loader drops empty deals), and "$0" appears in vendored
+    // JavaScript as a regex replacement token, a false positive.
+    if (
+      v !== 0 &&
+      ["amount", "setup", "monthly", "allTimeGross", "grossIn", "runningTotal", "stripeNetVerified", "checksOutsideStripe", "net"].includes(key)
+    ) {
       amounts.add(formatAmount(v));
     }
   } else if (typeof v === "string" && key === "anonLabel") {
@@ -129,8 +135,10 @@ function pageHtml(route: string): string | null {
       fail("no private ledger row for executive-coach-back-office");
     } else {
       const rest = ledger.slice(start);
-      const end = rest.indexOf("ledger-row-", 60);
-      const row = end === -1 ? rest.slice(0, 4000) : rest.slice(0, end);
+      const nextRow = rest.indexOf("ledger-row-", 60);
+      const liEnd = rest.indexOf("</li>");
+      const end = Math.min(...[nextRow, liEnd].filter((i) => i !== -1));
+      const row = Number.isFinite(end) ? rest.slice(0, end) : rest.slice(0, 4000);
       if (/\$\d/.test(row)) fail("an amount appears in the private ledger row");
     }
   }

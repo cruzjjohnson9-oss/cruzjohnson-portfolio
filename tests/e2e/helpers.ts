@@ -8,7 +8,7 @@ import type { BrowserContext } from "@playwright/test";
 export const TEST_PASSWORD = "e2e-only-test-passphrase-correct-horse";
 export const TEST_SECRET = "e2e-only-test-secret-0123456789abcdef0123456789abcdef";
 
-export const BASE_URL = "http://127.0.0.1:3105";
+export const BASE_URL = "http://localhost:3105";
 
 /** The signed token the gate expects, computed like lib/gate.ts. */
 export function gateToken(): string {

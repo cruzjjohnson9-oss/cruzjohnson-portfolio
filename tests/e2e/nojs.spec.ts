@@ -11,7 +11,7 @@ test("the password form signs in without JavaScript", async ({ page }) => {
   await page.locator("#password").fill(TEST_PASSWORD);
   await page.locator('form[action="/enter/verify"] button[type="submit"]').click();
   // Without JavaScript the hidden next field stays empty: home page.
-  await expect(page).toHaveURL(/127\.0\.0\.1:3105\/$/);
+  await expect(page).toHaveURL(/localhost:3105\/$/);
   await expect(page.getByTestId("node-list")).toBeVisible();
 });
 

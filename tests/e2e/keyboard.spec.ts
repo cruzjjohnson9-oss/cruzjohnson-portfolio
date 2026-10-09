@@ -47,7 +47,7 @@ test("arrows move between nodes, Enter opens, Esc closes and returns focus", asy
   await expect(page.locator("#panel-heading")).toBeFocused();
 
   await page.keyboard.press("Escape");
-  await expect(page).toHaveURL(/127\.0\.0\.1:3105\/$/);
+  await expect(page).toHaveURL(/localhost:3105\/$/);
   await expect(page.locator("#node-link-core-soccer-tech")).toBeFocused();
 });
 
@@ -60,7 +60,7 @@ test("arrows inside the panel step between nodes with replace", async ({ page, c
   await expect(page).toHaveURL(/\/work\/farm-prototype$/);
   // Back still closes the panel instead of stepping through nodes.
   await page.goBack();
-  await expect(page).toHaveURL(/127\.0\.0\.1:3105\/$/);
+  await expect(page).toHaveURL(/localhost:3105\/$/);
 });
 
 test("a tick opens its callout and Esc closes it", async ({ page, context }) => {

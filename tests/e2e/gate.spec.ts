@@ -57,5 +57,5 @@ test("an unsafe next value falls back to the home page", async ({ page }) => {
     if (field instanceof HTMLInputElement) field.value = "https://example.com/elsewhere";
   });
   await page.locator('form[action="/enter/verify"] button[type="submit"]').click();
-  await expect(page).toHaveURL(/127\.0\.0\.1:3105\/$/);
+  await expect(page).toHaveURL(/localhost:3105\/$/);
 });
