@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Cruz Johnson</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Same tokens as the site. The only words here are Cruz's name and the status code;
+   Cruz writes any line he wants on this page. */
+:root{
+  --ink:#0A0D0C; --line:rgba(236,232,223,.09); --paper:#ECE8DF; --mute:#8B9088; --paid:#F2A541;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter:clamp(16px, 4vw, 56px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--display);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+header{padding:22px var(--gutter);border-bottom:1px solid var(--line)}
+header a{color:var(--paper);text-decoration:none;font-weight:600;letter-spacing:-.01em;font-size:17px}
+header a:hover,header a:focus-visible{color:var(--paid)}
+a:focus-visible{outline:2px solid var(--paid);outline-offset:3px;border-radius:2px}
+main{flex:1;display:grid;place-items:center;padding:48px var(--gutter)}
+.code{font-family:var(--mono);font-weight:500;font-size:clamp(72px,16vw,180px);line-height:1;letter-spacing:-.04em;color:var(--paid)}
+.home{display:block;margin-top:22px;text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.home:hover,.home:focus-visible{color:var(--paper)}
+</style>
+</head>
+<body>
+<header><a href="/">Cruz Johnson</a></header>
+<main>
+  <div>
+    <h1 class="code">404</h1>
+    <a class="home" href="/" aria-label="Cruz Johnson, home">&larr; Cruz Johnson</a>
+  </div>
+</main>
+</body>
+</html>

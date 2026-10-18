@@ -46,3 +46,9 @@ private/
 
 # Claude Code personal settings (can hold local paths)
 .claude/settings.local.json
+
+# built static site: lives only on the Mac (judges and client wording the repo rules keep out of git)
+/site/
+/site-build-report.json
+scripts/.site_src
+scripts/.site_rename.json
