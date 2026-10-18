@@ -31,3 +31,9 @@ Never edit or delete an older entry. If this file conflicts in a merge, keep bot
 - Next: cloud session 1 builds milestone 1 from docs/BUILD-SPEC.md on its own branch and opens a PR to main. The local session reviews it before anything merges.
 - Waiting on Cruz: his words in content/, and the questions in docs/QUESTIONS.md (Q4, Q5 and Q15 first).
 - Open questions: none new.
+
+### 2026-10-18, local, branch `site-v12`, PR none
+- Changed: Cruz approved the single-file HTML mockups (kept on his Mac) as the real site, so the Next.js skeleton is parked. This branch adds `scripts/build_site.py`, which copies those pages and only the files they use into `site/` (gitignored, because the pages name public pitch-night judges). The build gives clean URLs, WebP images (7.2 MB down to 3.2 MB) and no image metadata. `site-static/` holds the favicon (the approved ring-and-dot mark), a 404 page and vercel.json. Rebuild with `python3 scripts/build_site.py` and add `--site-url https://<domain>` once there's an address. Launch check: 30 page visits at 390 and 1440 wide, no errors, no failed requests, no sideways scroll, and Loom videos load only on click.
+- Next: put Cruz's answers on the build pages (45 "In my words soon." sections), rebuild, then deploy `site/` to Vercel when he says go.
+- Waiting on Cruz: his answers, the intro video link, written OKs for the Client 7 page and the two testimonial videos and photo, and a hosting address.
+- Open questions: none new for builders.
